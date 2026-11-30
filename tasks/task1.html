@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание 1. Разработка БД — Разбор ДЭ 2027</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="../index.html" class="nav-back">← К выбору задания</a>
+  <div class="brand">
+    <h1>Задание 1. Разработка базы данных средствами СУБД</h1>
+    <div class="sub">Разбор примерного задания ДЭ 2027 · СУБД: Microsoft SQL Server · 15 баллов</div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" title="Переключить тему">
+    <span class="theme-icon">🌙</span>
+    <span class="theme-label">Тёмная</span>
+  </button>
+</header>
+
+<div class="layout">
+  <nav class="side">
+    <h3>Содержание</h3>
+    <a href="#tztext">1. Задание</a>
+    <a href="#razbor">2. Разбор</a>
+    <a href="#attention">2.1. На что обратить внимание</a>
+    <a href="#have">2.2. Что у нас имеется уже</a>
+    <a href="#todo">2.3. Что мы должны реализовать</a>
+    <a href="#steps">2.4. Выполнение задания с шагами</a>
+    <a href="#about">— Теория: о чём методичка</a>
+    <a href="#terms">— Простые термины</a>
+    <a href="#theory">— 3НФ и ключи</a>
+    <a href="#domain">— Предметная область</a>
+    <a href="#scheme">— Схема базы данных</a>
+    <a href="#start">— Шаг 1. Проект и файл базы</a>
+    <a href="#db">— Шаг 2. Подключение в SSMS</a>
+    <a href="#tables">— Шаг 3. Таблицы мышкой</a>
+    <a href="#excel">— Шаг 4. Данные из Excel</a>
+    <a href="#er">— Шаг 5. ER-диаграмма в PDF</a>
+    <a href="#script">— Шаг 6. Скрипт БД</a>
+    <a href="#repo">— Шаг 7. Сдача в репозиторий</a>
+    <a href="#checklist">3. Чек-лист для проверки</a>
+    <a href="#errors">4. Частые ошибки</a>
+    </nav>
+
+  <main>
+
+    <section id="tztext"><h2>Текст задания</h2>
+<p>Формулировка из примерного КИМ (полный текст — в файле <a href="../downloads/Задания.docx">⬇ Задания.docx</a>). Прочитайте — дальше идёт решение по шагам.</p>
+<div class="block tz">
+<p><b>Задание 1. Разработка базы данных средствами СУБД</b></p>
+<p>Компания занимается продажей обуви. Для удобного взаимодействия с клиентами требуется система, которая дает возможность клиентам выбрать и заказать одну или несколько моделей обуви из каталога.</p>
+<p>Функциональные требования:</p>
+<ul>
+<li>в каталоге должно храниться актуальное доступное для заказа количество товарных позиций: сочетаний модели и размера;</li>
+<li>для каждой модели в каталоге должно сохраняться изображение;</li>
+<li>клиент должен иметь возможность выбрать из каталога одну или несколько пар обуви доступного размера, модели;</li>
+<li>в интерфейсе должен быть доступен просмотр списка заказов с отображением ключевой информации: дата заказа, ФИО клиента;</li>
+<li>должно быть реализовано управление заказами.</li>
+</ul>
+<p>Дальнейшая обработка заказа не входит в разрабатываемую систему оформления заказа обуви.</p>
+<p>На основе описания предметной области (Приложение 1) необходимо создать базу данных в выбранной СУБД для разрабатываемой системы. Обязательна третья нормальная форма с обеспечением ссылочной целостности. При разработке базы данных следует обратить внимание на согласованную схему именования, создать необходимые первичные и внешние ключи, определить ограничения внешних ключей, отражающие характер предметной области.</p>
+<p>При разработке системы заказа обуви нет необходимости воспроизводить все сущности предметной области, достаточно создать таблицы, поля с подходящими типами данных и связи, непосредственно относящиеся к разрабатываемой системе и реализуемым ею функциям.</p>
+<p>Получить ER-диаграмму средствами СУБД или ПО для построения и редактирования диаграмм: ER-диаграмма должна быть представлена в формате PDF и содержать таблицы, связи между ними, атрибуты и ключи (типами данных на данном этапе можно пренебречь).</p>
+<p>Заказчик системы предоставил файлы с данными (с пометкой «import» в ресурсах) для переноса в новую систему (Приложение 2). Необходимо подготовить данные файлов для импорта и загрузить в разработанную базу данных.</p>
+<p>Сохранить полученные результаты: создать скрипт БД (с данными) или файл конфигурации с данными (.dt) для платформы «1С».</p>
+</div>
+<h3>Необходимые материалы</h3>
+<ul>
+<li><a href="../downloads/kim/Прил_1_ОЗ_КИМ_09.02.07-2-2027.docx">⬇ Прил_1_ОЗ_КИМ_09.02.07-2-2027.docx</a> — описание предметной области «Чудо Обувь» (Приложение 1);</li>
+<li><a href="../downloads/kim/Прил_2_ОЗ_КИМ_09.02.07-2-2027.rar">⬇ Прил_2_ОЗ_КИМ_09.02.07-2-2027.rar</a> — ресурсы: файлы импорта (xlsx), изображения товаров, логотип и иконка (Приложение 2).</li>
+</ul>
+</section>
+
+
+<section id="razbor"><h2>Разбор</h2><p>Сначала — короткая навигация по разбору: на что смотреть в задании, что уже дано, что нужно получить на выходе. Затем — выполнение по шагам.</p></section>
+
+<section id="attention"><h2>2.1. На что обратить внимание</h2>
+<ul>
+<li><b>Обязательна 3НФ со ссылочной целостностью</b> — это написано прямо в задании: первичные и внешние ключи, ограничения FK, согласованная схема именования (у нас — «Код_...» для ключей, русские названия таблиц).</li>
+<li><b>Не воспроизводите все сущности из Приложения 1</b> — задание прямо разрешает ограничиться таблицами, нужными системе заказа обуви. Итоговая сумма заказа в БД <b>не хранится</b> — она считается из строк заказа.</li>
+<li><b>Изображение хранится именем файла</b> (nvarchar), сами картинки лежат в ресурсах программы — не пытайтесь складывать картинки в базу.</li>
+<li><b>ER-диаграмма сдаётся в PDF</b> и должна содержать таблицы, связи, атрибуты и ключи; типами данных на этом этапе можно пренебречь.</li>
+<li><b>Скрипт БД — с данными</b>: не только структура, но и загруженные из Excel строки («Тип данных для записи = Данные и схема»).</li>
+<li><b>Свойство «Копировать в выходной каталог»</b> у .mdf = «Копировать более позднюю версию» — иначе данные будут пропадать при каждой сборке.</li>
+</ul></section>
+
+<section id="have"><h2>2.2. Что у нас имеется уже</h2>
+<ul>
+<li><a href="../downloads/kim/Прил_1_ОЗ_КИМ_09.02.07-2-2027.docx">Приложение 1</a> — описание предметной области «Чудо Обувь»: роли, сущности, правила (скидки, остатки, история заказов).</li>
+<li><a href="../downloads/kim/Прил_2_ОЗ_КИМ_09.02.07-2-2027.rar">Приложение 2</a> — файлы импорта с пометкой «import» (Users, Products, Sizes, Stock_Items, Orders — xlsx) + картинки товаров, логотип, иконка.</li>
+<li>Visual Studio со встроенным <b>LocalDB</b> и MS SQL Server (SSMS) — сервер поднимать и настраивать не нужно, база хранится файлом <code>.mdf</code> прямо в проекте.</li>
+<li>Пустой проект Windows Forms — он же станет основой программы в задании 2.</li>
+</ul></section>
+
+<section id="todo"><h2>2.3. Что мы должны реализовать</h2>
+<ul>
+<li>База данных из <b>8 таблиц в 3НФ</b>: Роли, Пользователи, Категории, Товары, Размеры, Товарные_позиции, Заказы, Строки_заказов.</li>
+<li>Первичные ключи с IDENTITY и <b>7 внешних ключей</b> с правилами удаления/изменения, отражающими предметную область (каскад для состава заказа, запрет удаления используемых записей).</li>
+<li>Ограничения целостности по месту: UNIQUE (логин, название), CHECK (цена ≥ 0, количество &gt; 0), DEFAULT (дата заказа).</li>
+<li>Импорт данных из файлов «import» (мышкой, копированием из Excel).</li>
+<li><b>ER-диаграмма в PDF</b> со всеми таблицами, связями, атрибутами и ключами.</li>
+<li><b>Скрипт БД (схема + данные)</b> через «Задачи → Создать скрипты».</li>
+<li>Загрузка результатов в репозиторий.</li>
+</ul></section>
+
+<section id="steps"><h2>2.4. Выполнение задания с шагами</h2>
+<p>Сначала — минимальная теория и схема данных (разделы ниже), затем практика: файл базы, подключение, таблицы мышкой, данные из Excel, ER-диаграмма, скрипт и сдача. Каждый шаг показан на скриншотах, SQL-запросы писать не нужно.</p></section>
+<section id="about">
+      <h2>0. О чём эта методичка</h2>
+      <p>Это <b>разбор примерного задания ДЭ 2027 года</b> — пошаговое руководство для тех, кто впервые создаёт базу данных. Файл базы <code>Чудо_Обувь.mdf</code> создаётся прямо в папке проекта Visual Studio (используется встроенный LocalDB — права администратора и имя сервера не нужны). Дальше всё делается <b>мышкой</b>: таблицы — в конструкторе MS SQL Server, данные — копированием из Excel, итоговый скрипт — одним меню «Задачи». <b>Писать SQL-запросы нигде не нужно.</b> Каждый шаг в разделах 5–8 показан на скриншотах.</p>
+      <div class="block action">
+        <b>Обозначения:</b> синяя плашка — что нажать, зелёная — что вписать, жёлтая — на что обратить внимание, красная — типичная ошибка.
+      </div>
+      <h3>0.1. План работы на 50 минут</h3>
+      <table>
+        <tr><th>Этап</th><th>Время</th></tr>
+        <tr><td>Анализ предметной области</td><td>5 мин</td></tr>
+        <tr><td>Проектирование схемы на бумаге</td><td>5 мин</td></tr>
+        <tr><td>Файл базы в проекте + подключение в MS SQL Server</td><td>6 мин</td></tr>
+        <tr><td>Создание таблиц в конструкторе (мышкой)</td><td>12 мин</td></tr>
+        <tr><td>Вставка данных мышкой</td><td>10 мин</td></tr>
+        <tr><td>ER-диаграмма</td><td>5 мин</td></tr>
+        <tr><td>Скрипт БД (Задачи → Создать скрипты)</td><td>4 мин</td></tr>
+      </table>
+    </section><section id="terms">
+      <h2>1. Простые термины</h2>
+      <table>
+        <tr><th>Слово</th><th>Что означает простыми словами</th></tr>
+        <tr><td><b>База данных (БД)</b></td><td>Электронный «шкаф» с папками, где хранятся данные.</td></tr>
+        <tr><td><b>СУБД</b></td><td>Программа, которая этим «шкафом» управляет. У нас — Microsoft SQL Server.</td></tr>
+        <tr><td><b>LocalDB</b></td><td>Лёгкий SQL Server, уже встроенный в Visual Studio. Прав администратора не требует.</td></tr>
+        <tr><td><b>.mdf</b></td><td>Файл базы данных. Хранится прямо в папке проекта.</td></tr>
+        <tr><td><b>Серверный обозреватель</b></td><td>Окно Visual Studio (View → Server Explorer), через которое мы работаем с базой.</td></tr>
+        <tr><td><b>Таблица</b></td><td>Лист Excel: столбцы — поля, строки — записи.</td></tr>
+        <tr><td><b>Поле (столбец)</b></td><td>Одна характеристика: «Цена», «Наименование».</td></tr>
+        <tr><td><b>Запись (строка)</b></td><td>Один конкретный объект: товар «Кроссовки».</td></tr>
+        <tr><td><b>Первичный ключ (PK)</b></td><td>Уникальный номер записи. Как номер паспорта.</td></tr>
+        <tr><td><b>Внешний ключ (FK)</b></td><td>Ссылка на запись в другой таблице.</td></tr>
+        <tr><td><b>IDENTITY</b></td><td>Автогенерация чисел 1, 2, 3…</td></tr>
+        <tr><td><b>Связь 1:M</b></td><td>Один-ко-многим: у одной категории много товаров.</td></tr>
+        <tr><td><b>Ссылочная целостность</b></td><td>Нельзя поставить ссылку на то, чего нет.</td></tr>
+        <tr><td><b>3НФ</b></td><td>Третья нормальная форма — правило, по которому убираем повторения.</td></tr>
+      </table>
+    </section>
+
+    <section id="theory"><h2>2. Теория: 3НФ и ключи</h2><p>База данных должна быть в <b>третьей нормальной форме (3НФ)</b> с <b>ссылочной целостностью</b>.</p><table><tr><th>Понятие</th><th>Простыми словами</th><th>Пример у нас</th></tr><tr><td>Первичный ключ (PK)</td><td>Уникальный номер строки</td><td><code>Код_товара</code> в Товары</td></tr><tr><td>Внешний ключ (FK)</td><td>Ссылка на строку другой таблицы</td><td><code>Товары.Код_категории</code> → Категории</td></tr><tr><td>Ссылочная целостность</td><td>База не даст сослаться на несуществующую строку</td><td>нельзя создать товар с несуществующей категорией</td></tr><tr><td>1НФ</td><td>Одно значение в одной ячейке, нет повторяющихся столбцов</td><td>размеры — не столбцы «36, 37, 38…», а строки в Товарные_позиции</td></tr><tr><td>2НФ</td><td>Поле зависит от всего ключа, а не его части</td><td>в Товарные_позиции остаток зависит от пары «товар + размер»</td></tr><tr><td>3НФ</td><td>Неключевое поле зависит только от ключа, а не от другого неключевого</td><td>название категории не повторяется в товаре — в Товары хранится ссылка <code>Код_категории</code></td></tr></table><div class="block tip">Итоговая сумма заказа в БД <b>не хранится</b>: она считается из позиций (<code>Количество × Цена_за_единицу</code>). Иначе данные можно было бы рассогласовать.</div></section>
+
+    <section id="domain"><h2>3. Предметная область «Чудо Обувь»</h2><p>Компания «Чудо Обувь» продаёт обувь; клиенты выбирают и заказывают одну или несколько пар из каталога. Что нужно хранить (Приложение 1):</p><table><tr><th>Из описания</th><th>Где хранится</th></tr><tr><td>Пользователь: логин, фамилия, имя, отчество, роль</td><td>Пользователи, Роли</td></tr><tr><td>Товар: категория, подкатегория, производство, наименование, изображение, состав, описание, цена</td><td>Категории, Товары</td></tr><tr><td>Размерный ряд и доступные размеры</td><td>Размеры, Товарные_позиции</td></tr><tr><td>Товарная позиция = модель + размер, с остатком</td><td>Товарные_позиции</td></tr><tr><td>Заказ: дата, клиент</td><td>Заказы</td></tr><tr><td>Состав заказа: позиция, количество, цена за единицу</td><td>Строки_заказов</td></tr></table><ul><li>Роли: администратор, менеджер, авторизованный пользователь. «Неавторизованный пользователь» — это отсутствие входа, в БД его нет.</li><li>Изображение — в БД хранится <b>имя файла</b>, сами картинки лежат в папке.</li><li>Расчёты — в рублях.</li></ul></section>
+
+    <section id="scheme"><h2>4. Схема базы данных</h2><p>Восемь таблиц. Ключ 🔑, внешний ключ ↗, линия — связь «один ко многим». <b>Схему можно двигать и масштабировать</b> — подробности под рисунком.</p><div style="position:relative;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden">
+<div style="position:absolute;top:8px;right:8px;z-index:2;display:flex;gap:4px">
+<button type="button" id="erIn" style="padding:4px 10px;cursor:pointer">＋</button><button type="button" id="erOut" style="padding:4px 10px;cursor:pointer">－</button><button type="button" id="erFit" style="padding:4px 10px;cursor:pointer">Весь экран</button></div>
+<svg id="ersvg" width="100%" height="540" style="display:block;cursor:grab;touch-action:none;user-select:none"><g id="ervp"></g></svg>
+<div style="padding:6px 10px;font-size:12px;color:#555;background:#f4f4f4">Колесо мыши или кнопки — масштаб · перетаскивание фона — сдвиг · перетаскивание таблицы — перемещение (связи следуют за таблицей)</div></div>
+<script>
+(function(){
+var D={"T": [{"n": "Роли", "x": 10, "y": 10, "c": [{"n": "Код_роли", "k": "pk"}, {"n": "Название_роли", "k": ""}]}, {"n": "Категории", "x": 10, "y": 260, "c": [{"n": "Код_категории", "k": "pk"}, {"n": "Название_категории", "k": ""}]}, {"n": "Размеры", "x": 730, "y": 260, "c": [{"n": "Код_размера", "k": "pk"}, {"n": "Размер", "k": ""}]}, {"n": "Пользователи", "x": 250, "y": 10, "c": [{"n": "Код_пользователя", "k": "pk"}, {"n": "Фамилия", "k": ""}, {"n": "Имя", "k": ""}, {"n": "Отчество", "k": ""}, {"n": "Логин", "k": ""}, {"n": "Код_роли", "k": "fk"}]}, {"n": "Товары", "x": 250, "y": 260, "c": [{"n": "Код_товара", "k": "pk"}, {"n": "Код_категории", "k": "fk"}, {"n": "Подкатегория", "k": ""}, {"n": "Наименование", "k": ""}, {"n": "Производство", "k": ""}, {"n": "Описание", "k": ""}, {"n": "Состав", "k": ""}, {"n": "Изображение", "k": ""}, {"n": "Цена", "k": ""}]}, {"n": "Товарные_позиции", "x": 490, "y": 260, "c": [{"n": "Код_позиции", "k": "pk"}, {"n": "Код_товара", "k": "fk"}, {"n": "Код_размера", "k": "fk"}, {"n": "Количество", "k": ""}]}, {"n": "Заказы", "x": 490, "y": 10, "c": [{"n": "Код_заказа", "k": "pk"}, {"n": "Дата_заказа", "k": ""}, {"n": "Код_пользователя", "k": "fk"}]}, {"n": "Строки_заказов", "x": 730, "y": 10, "c": [{"n": "Код_строки", "k": "pk"}, {"n": "Код_заказа", "k": "fk"}, {"n": "Код_позиции", "k": "fk"}, {"n": "Количество", "k": ""}, {"n": "Цена_за_единицу", "k": ""}]}], "R": [["Пользователи", "Роли"], ["Товары", "Категории"], ["Товарные_позиции", "Товары"], ["Товарные_позиции", "Размеры"], ["Заказы", "Пользователи"], ["Строки_заказов", "Заказы"], ["Строки_заказов", "Товарные_позиции"]]},NS='http://www.w3.org/2000/svg',svg=document.getElementById('ersvg'),vp=document.getElementById('ervp');
+var sc=1,tx=10,ty=10,BW=215,B={},L=[];
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function view(){vp.setAttribute('transform','translate('+tx+','+ty+') scale('+sc+')');}
+D.R.forEach(function(r){L.push({c:r[0],p:r[1],e:el('line',{stroke:'#70B2AF','stroke-width':2.2},vp)});});
+D.T.forEach(function(t){
+ var h=30+17*t.c.length+8,g=el('g',{style:'cursor:move'},vp);
+ el('rect',{width:BW,height:h,rx:6,fill:'#fff',stroke:'#70B2AF','stroke-width':2},g);
+ el('rect',{width:BW,height:26,rx:6,fill:'#70B2AF'},g);
+ var tt=el('text',{x:BW/2,y:18,fill:'#fff','font-weight':'bold','text-anchor':'middle','font-size':14,'font-family':'Calibri,sans-serif'},g);tt.textContent=t.n;
+ t.c.forEach(function(c,i){var x=el('text',{x:8,y:46+17*i,fill:'#222','font-size':13,'font-family':'Calibri,sans-serif'},g);x.textContent=(c.k=='pk'?'🔑 ':(c.k=='fk'?'↗ ':'')) +c.n;});
+ B[t.n]={x:t.x,y:t.y,w:BW,h:h,g:g};put(B[t.n]);
+ g.addEventListener('pointerdown',function(e){e.stopPropagation();var b=B[t.n],sx=e.clientX,sy=e.clientY,bx=b.x,by=b.y;g.setPointerCapture(e.pointerId);
+  function mv(ev){b.x=bx+(ev.clientX-sx)/sc;b.y=by+(ev.clientY-sy)/sc;put(b);lines();}
+  function up(){g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);}
+  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);});
+});
+function put(b){b.g.setAttribute('transform','translate('+b.x+','+b.y+')');}
+function lines(){L.forEach(function(l){var a=B[l.c],b=B[l.p];if(!a||!b)return;l.e.setAttribute('x1',a.x+a.w/2);l.e.setAttribute('y1',a.y+a.h/2);l.e.setAttribute('x2',b.x+b.w/2);l.e.setAttribute('y2',b.y+b.h/2);});}
+function zoom(k,mx,my){var n=Math.max(.25,Math.min(3,sc*k));tx=mx-(mx-tx)*n/sc;ty=my-(my-ty)*n/sc;sc=n;view();}
+function ctr(){var r=svg.getBoundingClientRect();return [r.width/2,r.height/2];}
+svg.addEventListener('wheel',function(e){e.preventDefault();var r=svg.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+svg.addEventListener('pointerdown',function(e){var sx=e.clientX,sy=e.clientY,ox=tx,oy=ty;svg.setPointerCapture(e.pointerId);svg.style.cursor='grabbing';
+ function mv(ev){tx=ox+ev.clientX-sx;ty=oy+ev.clientY-sy;view();}
+ function up(){svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.style.cursor='grab';}
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);});
+document.getElementById('erIn').onclick=function(){var c=ctr();zoom(1.25,c[0],c[1]);};
+document.getElementById('erOut').onclick=function(){var c=ctr();zoom(.8,c[0],c[1]);};
+function fit(){var r=svg.getBoundingClientRect();sc=Math.min(1,(r.width-20)/960);tx=10;ty=10;view();}
+document.getElementById('erFit').onclick=fit;
+lines();fit();
+})();
+</script><h3>4.1. Роли</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_роли</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Название_роли</code></td><td>nvarchar(50)</td><td>нет</td><td></td></tr></table><h3>4.2. Категории</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_категории</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Название_категории</code></td><td>nvarchar(100)</td><td>нет</td><td></td></tr></table><h3>4.3. Размеры</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_размера</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Размер</code></td><td>decimal(4,1)</td><td>нет</td><td></td></tr></table><h3>4.4. Пользователи</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_пользователя</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Фамилия</code></td><td>nvarchar(100)</td><td>нет</td><td></td></tr><tr><td><code>Имя</code></td><td>nvarchar(100)</td><td>нет</td><td></td></tr><tr><td><code>Отчество</code></td><td>nvarchar(100)</td><td>да</td><td></td></tr><tr><td><code>Логин</code></td><td>nvarchar(50)</td><td>нет</td><td></td></tr><tr><td><code>Код_роли</code></td><td>int</td><td>нет</td><td>FK → Роли</td></tr></table><h3>4.5. Товары</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_товара</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Код_категории</code></td><td>int</td><td>нет</td><td>FK → Категории</td></tr><tr><td><code>Подкатегория</code></td><td>nvarchar(100)</td><td>да</td><td></td></tr><tr><td><code>Наименование</code></td><td>nvarchar(255)</td><td>нет</td><td></td></tr><tr><td><code>Производство</code></td><td>nvarchar(150)</td><td>нет</td><td></td></tr><tr><td><code>Описание</code></td><td>nvarchar(max)</td><td>да</td><td></td></tr><tr><td><code>Состав</code></td><td>nvarchar(max)</td><td>да</td><td></td></tr><tr><td><code>Изображение</code></td><td>nvarchar(255)</td><td>да</td><td></td></tr><tr><td><code>Цена</code></td><td>decimal(10,2)</td><td>нет</td><td></td></tr></table><h3>4.6. Товарные_позиции</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_позиции</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Код_товара</code></td><td>int</td><td>нет</td><td>FK → Товары</td></tr><tr><td><code>Код_размера</code></td><td>int</td><td>нет</td><td>FK → Размеры</td></tr><tr><td><code>Количество</code></td><td>int</td><td>нет</td><td>DEFAULT 0</td></tr></table><h3>4.7. Заказы</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_заказа</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Дата_заказа</code></td><td>datetime2</td><td>нет</td><td>DEFAULT SYSDATETIME()</td></tr><tr><td><code>Код_пользователя</code></td><td>int</td><td>нет</td><td>FK → Пользователи</td></tr></table><h3>4.8. Строки_заказов</h3><table><tr><th>Поле</th><th>Тип</th><th>NULL</th><th>Ключ / правило</th></tr><tr><td><code>Код_строки</code></td><td>int</td><td>нет</td><td>PK, IDENTITY</td></tr><tr><td><code>Код_заказа</code></td><td>int</td><td>нет</td><td>FK → Заказы</td></tr><tr><td><code>Код_позиции</code></td><td>int</td><td>нет</td><td>FK → Товарные_позиции</td></tr><tr><td><code>Количество</code></td><td>int</td><td>нет</td><td></td></tr><tr><td><code>Цена_за_единицу</code></td><td>decimal(10,2)</td><td>нет</td><td></td></tr></table><h3>4.9. Связи и ссылочная целостность</h3><table><tr><th>Связь</th><th>Если удалить / изменить родителя</th></tr><tr><td>Пользователи.Код_роли → Роли.Код_роли</td><td>удаление: запрещено · изменение ключа: каскадом</td></tr><tr><td>Товары.Код_категории → Категории.Код_категории</td><td>удаление: запрещено · изменение ключа: каскадом</td></tr><tr><td>Товарные_позиции.Код_товара → Товары.Код_товара</td><td>удаление: каскадом · изменение ключа: каскадом</td></tr><tr><td>Товарные_позиции.Код_размера → Размеры.Код_размера</td><td>удаление: запрещено · изменение ключа: каскадом</td></tr><tr><td>Заказы.Код_пользователя → Пользователи.Код_пользователя</td><td>удаление: запрещено · изменение ключа: каскадом</td></tr><tr><td>Строки_заказов.Код_заказа → Заказы.Код_заказа</td><td>удаление: каскадом · изменение ключа: каскадом</td></tr><tr><td>Строки_заказов.Код_позиции → Товарные_позиции.Код_позиции</td><td>удаление: запрещено · изменение ключа: каскадом</td></tr></table><div class="block tip">Заказ удаляется вместе со своими позициями (<b>CASCADE</b>), а пользователя с заказами или товарную позицию, на которую есть заказы, удалить нельзя (<b>NO ACTION</b>) — так сохраняется история.</div><h3>4.10. Почему подкатегория и производство — поля товара</h3><p>У них в задании нет собственных атрибутов (адреса, кода), поэтому отдельные таблицы не нужны: это не нарушает 3НФ. Если бы требовалось хранить, например, город производителя, его вынесли бы в таблицу.</p></section>
+
+    <section id="start"><h2>5. Проект и файл базы данных (.mdf)</h2><p>Базу не нужно устанавливать на сервер и настраивать: она хранится <b>файлом прямо в папке проекта</b>. Используется <b>LocalDB</b> — лёгкая версия SQL Server, уже встроенная в Visual Studio, поэтому права администратора не понадобятся.</p><div class="step"><span class="num">1</span><h4>Создайте проект</h4><div class="block action">Пуск → <b>Visual Studio</b> → <b>Create a new project</b> → в поиске «Windows Forms» → <b>Windows Forms App (.NET Framework)</b> → <b>Next</b>. Имя: <code>ChudoObuvOrders</code>, Framework: <b>.NET Framework 4.8</b> → <b>Create</b>.</div><p>Это то же решение, в котором дальше строится вся программа (задания 2–5), — не удаляйте его.</p></div><div class="step"><span class="num">2</span><h4>Добавьте базу данных в проект</h4><div class="block action">В <b>Обозревателе решения</b> щёлкните правой кнопкой мыши по <b>названию проекта</b> (не по решению!) → <b>Добавить → Создать элемент…</b> (Ctrl+Shift+A).</div>
+<figure class="shot"><img src="../img/db1.png" alt="Обозреватель решения: ПКМ по проекту — Добавить — Создать элемент"><figcaption>ПКМ по названию проекта (не по решению) → Добавить → Создать элемент</figcaption></figure>
+<div class="block action">В окне «Добавление нового элемента» в поиске пишем <code>SQL</code>, выбираем <b>«База данных, основанная на службах»</b> (в английской студии — <i>Service-based Database (SQL Server)</i>) и меняем название на <code>Чудо_Обувь.mdf</code> → <b>Добавить</b>.</div>
+<figure class="shot"><img src="../img/db2.png" alt="Окно «Добавление нового элемента»: поиск SQL, шаблон «База данных, основанная на службах», имя Чудо_Обувь.mdf"><figcaption>Поиск SQL → «База данных, основанная на службах» → имя <code>Чудо_Обувь.mdf</code></figcaption></figure>
+<p>В папке проекта появится файл <code>Чудо_Обувь.mdf</code> — это и есть база данных, пока пустая. Таблицы в ней мы создадим не в студии, а в MS SQL Server (раздел 6) — там всё делается мышкой в удобных окнах. Именно потому, что база — файл внутри проекта, программа дальше запускается без проблем на других устройствах: папка с проектом переезжает вместе с базой.</p></div><div class="step"><span class="num">3</span><h4>Настройте копирование в выходную папку</h4><div class="block action">Щёлкните по <code>Чудо_Обувь.mdf</code> в Обозревателе решения → <b>F4</b> → свойство <b>«Копировать в выходной каталог»</b> = <b>«Копировать более позднюю версию»</b> (Copy if newer).</div><div class="block warn">Если оставить «Копировать всегда», база в <code>bin\Debug</code> будет сбрасываться к исходной при каждой сборке — введённые данные пропадут. «Копировать более позднюю версию» обновляет файл только после изменения структуры.</div></div><div class="step"><span class="num">4</span><h4>Закройте проект</h4><div class="block action">Сохраните решение (<b>Ctrl+Shift+S</b>) и <b>полностью закройте Visual Studio</b> (Файл → Закрыть решение, затем закройте студию). Теперь файл базы ничем не занят — MS SQL Server сможет его присоединить.</div></div></section><section id="db"><h2>6. Подключаем базу в MS SQL Server (SSMS)</h2>
+<p>База — обычный файл в папке проекта. Конструктор таблиц в Visual Studio ограничен, поэтому таблицы и данные делаем в <b>MS SQL Server</b> (SQL Server Management Studio, SSMS). Подключим наш файл к <b>LocalDB</b> — это тот же экземпляр SQL Server, что встроен в Visual Studio, — и дальше всё построение идёт мышкой.</p>
+<div class="step"><span class="num">1</span><h4>Соединение с сервером</h4><div class="block action">Открываем <b>MS SQL Server</b> и в окне «Соединение с сервером» в поле <b>Имя сервера</b> пишем <code>(LocalDB)\MSSQLLocalDB</code> → <b>Соединить</b>. Это позволяет локально подключиться к базе данных: экземпляр уже работает на компьютере, пароль не нужен (проверка подлинности — Windows).</div>
+<figure class="shot"><img src="../img/db3.png" alt="SSMS: соединение с сервером (LocalDB)\MSSQLLocalDB"><figcaption>Имя сервера — <code>(LocalDB)\MSSQLLocalDB</code>, проверка подлинности — Windows</figcaption></figure></div>
+<div class="step"><span class="num">2</span><h4>Присоединить базу</h4><div class="block action">В обозревателе объектов: ПКМ по папке <b>Базы данных</b> → <b>Присоединить…</b></div>
+<figure class="shot"><img src="../img/db4.png" alt="SSMS: ПКМ по папке «Базы данных» — Присоединить"><figcaption>ПКМ по папке «Базы данных» → Присоединить</figcaption></figure></div>
+<div class="step"><span class="num">3</span><h4>Выбираем файл базы из проекта</h4><div class="block action">Нажимаем кнопочку <b>Добавить…</b> и в расположении ищем наш файл базы данных <code>Чудо_Обувь.mdf</code> внутри проекта Visual Studio → <b>ОК</b>.</div>
+<figure class="shot"><img src="../img/db5.png" alt="SSMS: выбор файла Чудо_Обувь.mdf в папке проекта"><figcaption>Файл базы лежит внутри проекта Visual Studio — выбираем его</figcaption></figure></div>
+<div class="step"><span class="num">4</span><h4>Владелец — sa</h4><div class="block action">В списке «Базы данных для присоединения» меняем <b>Владельца</b> на <code>sa</code> (чтобы были полные права на данную таблицу и базу в целом) → <b>ОК</b>. База появится в папке «Базы данных».</div>
+<figure class="shot"><img src="../img/db6.png" alt="SSMS: владелец базы — sa"><figcaption>Владелец <code>sa</code> — полные права на базу данных</figcaption></figure></div>
+<div class="block warn">Если MS SQL Server отвечает, что база «уже подключена» или файл занят — убедитесь, что Visual Studio закрыта, и выполните в командной строке <code>sqllocaldb stop MSSQLLocalDB</code>, затем повторите присоединение. После работы база остаётся файлом в проекте — ничего «устанавливать» не нужно.</div>
+<p>Дальше добавляем таблицы и данные — разделы 7 и 8. Команды SQL нигде не потребуются: конструктор и меню SSMS сделают всё сами.</p>
+</section><section id="tables"><h2>7. Создаём таблицы мышкой (конструктор SSMS)</h2>
+<p>Таблицы строим в конструкторе таблиц SSMS — визуально, без единой команды SQL. Порядок важен: сначала справочники, потом таблицы со ссылками. <code>Роли → Категории → Размеры → Пользователи → Товары → Товарные_позиции → Заказы → Строки_заказов</code></p>
+<div class="step"><span class="num">1</span><h4>Новая таблица</h4><div class="block action">В обозревателе объектов раскройте базу <code>Чудо_Обувь</code> → правой кнопкой по папке <b>Таблицы</b> → <b>Создать → Таблица…</b> Откроется конструктор: сетка из трёх колонок — «Имя столбца», «Тип данных», «Разрешить значения NULL».</div></div>
+<div class="step"><span class="num">2</span><h4>Столбцы</h4><div class="block action">Заполните сетку по таблицам ниже: имя столбца — в первую колонку, тип данных — во вторую (он набирается с клавиатуры прямо в ячейке, например <code>nvarchar(100)</code>). Галочка «Разрешить значения NULL» разрешает пустые ячейки — снимайте её для обязательных полей.</div></div>
+<div class="step"><span class="num">3</span><h4>Первичный ключ</h4><div class="block action">Правой кнопкой по строке ключевого столбца → <b>Задать первичный ключ</b> — слева появится ключик.</div></div>
+<div class="step"><span class="num">4</span><h4>IDENTITY (номер сам растёт)</h4><div class="block action">Оставьте строку ключа выделенной → внизу панель <b>«Свойства столбца»</b> → раскройте <b>«Спецификацию идентификатора»</b> → <b>(Идентификатор)</b> = <b>Да</b>. Код записи будет заполняться сам: 1, 2, 3…</div></div>
+<div class="step"><span class="num">5</span><h4>Уникальность (UNIQUE)</h4><div class="block action">Правой кнопкой по пустому месту сетки → <b>Индексы и ключи…</b> → кнопка <b>Добавить</b> → в строке «Столбцы» нажмите <b>…</b> и выберите столбец (например <code>Название_роли</code>) → свойство <b>«Уникальный ключ»</b> = <b>Да</b> → закройте окно.</div></div>
+<div class="step"><span class="num">6</span><h4>Проверка значения (CHECK)</h4><div class="block action">Правой кнопкой по пустому месту сетки → <b>Ограничения CHECK…</b> → <b>Добавить</b> → в строке «Выражение» нажмите <b>…</b> и впишите условие, например <code>([Цена]&gt;=(0))</code> → <b>ОК</b> → закройте окно.</div></div>
+<div class="step"><span class="num">7</span><h4>Связь с родителем (внешний ключ)</h4><div class="block action">Правой кнопкой по пустому месту сетки → <b>Связи…</b> → <b>Добавить</b> → в строке <b>«Спецификация таблиц и столбцов»</b> нажмите <b>…</b>: слева выберите <b>родительскую</b> таблицу и её ключевой столбец, справа — текущую таблицу и столбец-ссылку → <b>ОК</b>. Там же раскройте <b>«Спецификация INSERT и UPDATE»</b> и задайте <b>Правило обновления</b> и <b>Правило удаления</b> по описанию таблицы ниже → закройте окно связей.</div><p>Связь не создастся, если родительская таблица ещё не сохранена, — поэтому порядок построения именно такой: от справочников к дочерним таблицам.</p></div>
+<div class="step"><span class="num">8</span><h4>Сохранить</h4><div class="block action"><b>Ctrl+S</b> → в окне «Выбор имени» введите имя таблицы (например <code>Роли</code>) → <b>ОК</b>. Таблица появится в папке «Таблицы».</div></div>
+<div class="block warn">SSMS отказывается сохранять («Сохранение изменений запрещено»)? Это защита от пересоздания таблицы при правке структуры: меню <b>Сервис → Параметры → Конструкторы</b> → снимите флажок «Запретить сохранение изменений, требующих повторного создания таблицы» → <b>ОК</b> → сохраните снова.</div>
+<div class="block tip">Медленно пройдите шаги 1–8 на таблице «Роли» — остальные семь собираются по той же схеме за пару минут каждая: списки столбцов берите из таблиц ниже.</div>
+
+<h3>7.1. Роли</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_роли</code></td><td>int</td><td>☐</td></tr><tr><td><code>Название_роли</code></td><td>nvarchar(50)</td><td>☐</td></tr></table><ul><li>PK: <code>Код_роли</code> (IDENTITY)</li><li>UNIQUE: <code>Название_роли</code></li></ul><h3>7.2. Категории</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_категории</code></td><td>int</td><td>☐</td></tr><tr><td><code>Название_категории</code></td><td>nvarchar(100)</td><td>☐</td></tr></table><ul><li>PK: <code>Код_категории</code> (IDENTITY)</li><li>UNIQUE: <code>Название_категории</code></li></ul><h3>7.3. Размеры</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_размера</code></td><td>int</td><td>☐</td></tr><tr><td><code>Размер</code></td><td>decimal(4,1)</td><td>☐</td></tr></table><ul><li>PK: <code>Код_размера</code> (IDENTITY)</li><li>UNIQUE: <code>Размер</code></li></ul><h3>7.4. Пользователи</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_пользователя</code></td><td>int</td><td>☐</td></tr><tr><td><code>Фамилия</code></td><td>nvarchar(100)</td><td>☐</td></tr><tr><td><code>Имя</code></td><td>nvarchar(100)</td><td>☐</td></tr><tr><td><code>Отчество</code></td><td>nvarchar(100)</td><td>☑</td></tr><tr><td><code>Логин</code></td><td>nvarchar(50)</td><td>☐</td></tr><tr><td><code>Код_роли</code></td><td>int</td><td>☐</td></tr></table><ul><li>PK: <code>Код_пользователя</code> (IDENTITY)</li><li>UNIQUE: <code>Логин</code></li><li>FK: <code>Код_роли</code> → Роли(Код_роли), правило обновления — «Каскад», правило удаления — «Без действия»</li></ul><h3>7.5. Товары</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_товара</code></td><td>int</td><td>☐</td></tr><tr><td><code>Код_категории</code></td><td>int</td><td>☐</td></tr><tr><td><code>Подкатегория</code></td><td>nvarchar(100)</td><td>☑</td></tr><tr><td><code>Наименование</code></td><td>nvarchar(255)</td><td>☐</td></tr><tr><td><code>Производство</code></td><td>nvarchar(150)</td><td>☐</td></tr><tr><td><code>Описание</code></td><td>nvarchar(max)</td><td>☑</td></tr><tr><td><code>Состав</code></td><td>nvarchar(max)</td><td>☑</td></tr><tr><td><code>Изображение</code></td><td>nvarchar(255)</td><td>☑</td></tr><tr><td><code>Цена</code></td><td>decimal(10,2)</td><td>☐</td></tr></table><ul><li>PK: <code>Код_товара</code> (IDENTITY)</li><li>CHECK: <code>Цена >= 0</code></li><li>FK: <code>Код_категории</code> → Категории(Код_категории), правило обновления — «Каскад», правило удаления — «Без действия»</li></ul><h3>7.6. Товарные_позиции</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_позиции</code></td><td>int</td><td>☐</td></tr><tr><td><code>Код_товара</code></td><td>int</td><td>☐</td></tr><tr><td><code>Код_размера</code></td><td>int</td><td>☐</td></tr><tr><td><code>Количество</code></td><td>int</td><td>☐</td></tr></table><ul><li>PK: <code>Код_позиции</code> (IDENTITY)</li><li>UNIQUE: <code>Код_товара, Код_размера</code></li><li>CHECK: <code>Количество >= 0</code></li><li>FK: <code>Код_товара</code> → Товары(Код_товара), правило обновления — «Каскад», правило удаления — «Каскад»</li><li>FK: <code>Код_размера</code> → Размеры(Код_размера), правило обновления — «Каскад», правило удаления — «Без действия»</li></ul><h3>7.7. Заказы</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_заказа</code></td><td>int</td><td>☐</td></tr><tr><td><code>Дата_заказа</code></td><td>datetime2</td><td>☐</td></tr><tr><td><code>Код_пользователя</code></td><td>int</td><td>☐</td></tr></table><ul><li>PK: <code>Код_заказа</code> (IDENTITY)</li><li>FK: <code>Код_пользователя</code> → Пользователи(Код_пользователя), правило обновления — «Каскад», правило удаления — «Без действия»</li></ul><h3>7.8. Строки_заказов</h3><table><tr><th>Column Name</th><th>Data Type</th><th>Allow Nulls</th></tr><tr><td><code>Код_строки</code></td><td>int</td><td>☐</td></tr><tr><td><code>Код_заказа</code></td><td>int</td><td>☐</td></tr><tr><td><code>Код_позиции</code></td><td>int</td><td>☐</td></tr><tr><td><code>Количество</code></td><td>int</td><td>☐</td></tr><tr><td><code>Цена_за_единицу</code></td><td>decimal(10,2)</td><td>☐</td></tr></table><ul><li>PK: <code>Код_строки</code> (IDENTITY)</li><li>CHECK: <code>Количество > 0</code></li><li>CHECK: <code>Цена_за_единицу >= 0</code></li><li>FK: <code>Код_заказа</code> → Заказы(Код_заказа), правило обновления — «Каскад», правило удаления — «Каскад»</li><li>FK: <code>Код_позиции</code> → Товарные_позиции(Код_позиции), правило обновления — «Каскад», правило удаления — «Без действия»</li></ul></section>
+<section id="excel"><h2>8. Заполнение данными мышкой (Excel → база)</h2>
+<div class="block tip">Данные вносим в таблицы из раздела 7. Порядок заполнения — от справочников к дочерним таблицам: <b>Роли → Категории → Размеры → Товары → Товарные_позиции → Пользователи → Заказы → Строки_заказов</b>.</div>
+<h3>8.1. Файлы Excel</h3>
+<p>Из материалов экзамена — пять файлов. Ниже — оригиналы и версии, уже приведённые к виду для импорта (я проверил, что в них все связи сходятся).</p>
+<table><tr><th>Что внутри</th><th>Строк</th><th>Оригинал</th><th>Готово к импорту</th><th>Куда попадёт</th></tr><tr><td>Товары: категория, подкатегория, картинка, название, производство, описание, состав, цена</td><td>31</td><td><a href="../downloads/excel/original/Products_import.xlsx" download>xlsx</a></td><td><a href="../downloads/excel/ready/Products.xlsx" download>xlsx</a> · <a href="../downloads/excel/ready/Products.csv" download>csv</a></td><td>Категории, Товары</td></tr><tr><td>Размеры</td><td>35</td><td><a href="../downloads/excel/original/Sizes_import.xlsx" download>xlsx</a></td><td><a href="../downloads/excel/ready/Sizes.xlsx" download>xlsx</a> · <a href="../downloads/excel/ready/Sizes.csv" download>csv</a></td><td>Размеры</td></tr><tr><td>Остатки: товар + размер + количество</td><td>92</td><td><a href="../downloads/excel/original/Stock_Items_import.xlsx" download>xlsx</a></td><td><a href="../downloads/excel/ready/StockItems.xlsx" download>xlsx</a> · <a href="../downloads/excel/ready/StockItems.csv" download>csv</a></td><td>Товарные_позиции</td></tr><tr><td>Пользователи и роли</td><td>20</td><td><a href="../downloads/excel/original/Users_import.xlsx" download>xlsx</a></td><td><a href="../downloads/excel/ready/Users.xlsx" download>xlsx</a> · <a href="../downloads/excel/ready/Users.csv" download>csv</a></td><td>Пользователи (Роли — вручную)</td></tr><tr><td>Заказы: 10 заказов, по строке на позицию</td><td>30</td><td><a href="../downloads/excel/original/Orders_import.xlsx" download>xlsx</a></td><td><a href="../downloads/excel/ready/Orders.xlsx" download>xlsx</a> · <a href="../downloads/excel/ready/Orders.csv" download>csv</a></td><td>Заказы, Строки_заказов</td></tr></table>
+<p>Для вставки в базу подготовлен ещё один файл — <a href="../downloads/excel/ready/Вставка_в_базу.xlsx" download>⬇ Вставка_в_базу.xlsx</a>: восемь листов, по одному на таблицу, и в каждом <b>готовые строки с уже посчитанными кодами</b> (<code>Код_категории</code>, <code>Код_товара</code>, <code>Код_роли</code>…). Считать коды руками не нужно — они согласованы между листами и с порядком заполнения выше.</p>
+<h3>8.2. Что не так в оригинальных файлах</h3>
+<p>Если переносить «как есть», часть данных молча потеряется. Вот что я нашёл:</p>
+<table><tr><th>Проблема</th><th>Где</th><th>Чем грозит</th><th>Исправление</th></tr><tr><td>Неразрывный пробел вместо обычного</td><td>Products, ячейка <b>D18</b> («…кожа с металлическими вставками»)</td><td>В остатках и заказах название с обычным пробелом — совпадения нет, остатки этого товара не найдутся</td><td>Заменить на обычный пробел</td></tr><tr><td>Пробел в конце ячейки</td><td>Products: <b>D25</b> («Азимут Бег »), <b>F11, F12, F27, F32</b> (описание)</td><td>Название «Азимут Бег » ≠ «Азимут Бег» → товар без остатков и заказов</td><td>Удалить пробелы по краям</td></tr><tr><td>Названия не совпадают</td><td>Products <b>D27</b>: «Черные туфли в классическом стиле — база для деловых образов»; в остатках и заказах: «Черные туфли в классическом стиле»</td><td>Связать остатки и заказы с товаром нельзя</td><td>Привести к одному написанию (в готовых файлах — короткое)</td></tr><tr><td>Размеры — то текст, то число</td><td>Sizes и Stock: 36.5, 37.5, 38.5, 39.5, 40.5, 41.5, 42.5 записаны текстом, остальные — числом</td><td>При вставке в базу текстовые размеры не превращаются в число</td><td>Привести к числу (в готовых файлах — готово)</td></tr><tr><td>ФИО одной строкой</td><td>Orders</td><td>В базе заказ хранит <code>Код_пользователя</code>, а не ФИО</td><td>Коды пользователей уже посчитаны в листе «Заказы»</td></tr><tr><td>Заказ занимает несколько строк</td><td>Orders: 30 строк = 10 заказов</td><td>Если вставить строки как заказы, получится 30 заказов</td><td>Лист «Заказы» — 10 строк, лист «Строки_заказов» — 30</td></tr><tr><td>Опечатка в заголовке</td><td>Users: «Отчетсво»</td><td>Путаница при сопоставлении столбцов</td><td>Заголовки приведены к виду без пробелов</td></tr><tr><td>Роль «Авторизованный пользователь»</td><td>Users</td><td>Если в <code>Роли</code> записано иначе — роль не найдётся</td><td>Названия ролей должны совпасть дословно</td></tr></table>
+<h3>8.3. Привести Excel к виду для импорта (мышкой)</h3>
+<p>В «Готово к импорту» это уже сделано. Чтобы уметь повторить:</p>
+<div class="step"><span class="num">1</span><h4>Неразрывные пробелы</h4><div class="block action">Откройте <code>Products_import.xlsx</code> → <b>Ctrl+H</b> (Найти и заменить). В поле <b>«Найти»</b> зажмите <b>Alt</b> и на цифровой клавиатуре наберите <code>0160</code> (отпустите Alt) — в поле появится невидимый символ. В <b>«Заменить на»</b> поставьте один обычный пробел → <b>Заменить все</b>.</div></div>
+<div class="step"><span class="num">2</span><h4>Пробелы по краям</h4><div class="block action">Справа от таблицы в пустой ячейке введите <code>=СЖПРОБЕЛЫ(D2)</code> → протяните вниз (потяните за квадрат в углу ячейки). Выделите результат → <b>Ctrl+C</b> → выделите исходный столбец → правой кнопкой → <b>Специальная вставка → Значения</b>. Удалите вспомогательный столбец. То же — для столбцов «Описание» и «Производство».</div><div class="block tip">Быстрая проверка длины: <code>=ДЛСТР(D2)=ДЛСТР(СЖПРОБЕЛЫ(D2))</code> — если в столбце есть <code>ЛОЖЬ</code>, значит пробелы остались.</div></div>
+<div class="step"><span class="num">3</span><h4>Одинаковые названия</h4><div class="block action">Скопируйте название товара из <code>Stock_Items_import.xlsx</code> (<b>Ctrl+C</b> на ячейке) и вставьте в <code>D27</code> файла Products (<b>F2</b> → <b>Ctrl+A</b> → <b>Ctrl+V</b>).</div></div>
+<div class="step"><span class="num">4</span><h4>Размеры</h4><div class="block action">Выделите столбец размеров → правой кнопкой → <b>Формат ячеек → Числовой</b>, 1 знак после запятой. Текстовые «36.5» Excel может показать с зелёным уголком: нажмите <b>!</b> → <b>Преобразовать в число</b>.</div></div>
+<div class="step"><span class="num">5</span><h4>Заголовки и сохранение</h4><div class="block action">Переименуйте заголовки: без пробелов, вместо пробела — подчёркивание (см. готовые файлы: <code>Наименование, Производство, Размер …</code>). Затем <b>Файл → Сохранить как → Книга Excel (.xlsx)</b>.</div><div class="block warn">CSV в этом разборе не нужен — строки копируются из Excel прямо в базу. Если всё же сохраняете CSV, то только в UTF-8, иначе русские буквы превратятся в «?».</div></div>
+<h3>8.4. Вставляем строки мышкой</h3>
+<div class="step"><span class="num">1</span><h4>Открыть таблицу на ввод</h4><div class="block action">В обозревателе объектов: правой кнопкой по таблице → <b>«Изменить все строки»</b> (в некоторых версиях — «Изменить первые 200 строк»). Откроется сетка; внизу — пустая строка со звёздочкой <b>*</b>: в неё и добавляются записи.</div></div>
+<div class="step"><span class="num">2</span><h4>Скопировать из Excel и вставить</h4><div class="block action">Откройте нужный лист <code>Вставка_в_базу.xlsx</code> → выделите строки <b>без заголовка</b> (столбцы листа идут в том же порядке, что в таблице базы) → <b>Ctrl+C</b> → в SSMS щёлкните по самой левой ячейке строки со звёздочкой → <b>Ctrl+V</b>. Строки вставятся пачкой; код записи (Код_роли, Код_товара…) база проставит сама.</div>
+<p>Если ваша версия SSMS вставляет только одну строку — вставляйте построчно: одна строка Excel → одна вставка. Маленькие справочники (Роли, Категории) можно и просто напечатать руками.</p></div>
+<div class="step"><span class="num">3</span><h4>По порядку — таблица за таблицей</h4>
+<table><tr><th>Таблица базы</th><th>Лист</th><th>Что учесть</th></tr>
+<tr><td>Роли</td><td>Роли</td><td>3 строки. Порядок важен: <b>Администратор</b> получит код 1, <b>Менеджер</b> — 2, <b>Авторизованный пользователь</b> — 3; на эти коды рассчитаны остальные листы</td></tr>
+<tr><td>Категории</td><td>Категории</td><td>3 строки по порядку листа: Детская обувь (1), Женская (2), Мужская (3)</td></tr>
+<tr><td>Размеры</td><td>Размеры</td><td>35 чисел по возрастанию 18–45, коды 1–35</td></tr>
+<tr><td>Товары</td><td>Товары</td><td>31 строка; <code>Код_категории</code> уже посчитан (1–3)</td></tr>
+<tr><td>Товарные_позиции</td><td>Товарные_позиции</td><td>92 строки; <code>Код_товара</code> и <code>Код_размера</code> уже посчитаны. Вставляйте лист целиком и <b>не пересортировывайте</b> — <code>Код_позиции</code> (1–92) в Строках_заказов соответствует этому же порядку</td></tr>
+<tr><td>Пользователи</td><td>Пользователи</td><td>20 строк; <code>Код_роли</code> уже посчитан</td></tr>
+<tr><td>Заказы</td><td>Заказы</td><td>10 строк, отсортированы по номеру заказа: база пронумерует их кодами 1–10, и коды совпадут с номерами из Excel. Дата — текстом вида <code>2026-04-02</code>, так она вставляется без ошибок локали</td></tr>
+<tr><td>Строки_заказов</td><td>Строки_заказов</td><td>30 строк; <code>Код_заказа</code> и <code>Код_позиции</code> уже посчитаны</td></tr></table>
+<div class="block warn">Не меняйте порядок строк в листах и порядок таблиц: коды во всех листах согласованы между собой (например, <code>Код_категории</code> 1–3 в «Товарах» ссылается на порядок листа «Категории»). Пересортируете — вставятся чужие коды.</div>
+<div class="block tip">Почему в листах нет столбца «Код_…» с номером записи? Он заполняется автоматически (IDENTITY из раздела 7). Вставлять в него нельзя и не нужно.</div></div>
+<h3>8.5. Проверка</h3>
+<table><tr><th>Таблица</th><th>Должно быть строк</th></tr><tr><td>Роли</td><td>3</td></tr><tr><td>Категории</td><td>3</td></tr><tr><td>Размеры</td><td>35</td></tr><tr><td>Товары</td><td>31</td></tr><tr><td>Товарные_позиции</td><td>92</td></tr><tr><td>Пользователи</td><td>20</td></tr><tr><td>Заказы</td><td>10</td></tr><tr><td>Строки_заказов</td><td>30</td></tr></table>
+<div class="block action">Проверить без SQL: правой кнопкой по базе <code>Чудо_Обувь</code> → <b>Отчеты → Стандартные отчеты → «Использование диска по таблицам»</b> — в отчёте виден «Число строк» каждой таблицы. Или откройте каждую таблицу («Изменить все строки») и взгляните на последнюю строку.</div>
+<div class="block warn">Строк меньше, чем нужно? Вставка спотыкается о ячейку с переносом строки (Alt+Enter) или пробелом на конце — в листах <code>Вставка_в_базу.xlsx</code> этого нет. Если готовили Excel сами — вернитесь к шагам 1–2 раздела 8.3. Строка с ошибкой не вставится: SSMS покажет сообщение, исправьте её и продолжайте.</div>
+<div class="block ok">Когда счётчики сошлись — база полностью готова. В этом способе нет временных таблиц, убирать нечего. Дальше — ER-диаграмма, скрипт и задание 2.</div>
+</section><section id="er"><h2>9. ER-диаграмма в PDF</h2>
+<p>Требование КИМ: ER-диаграмма в формате PDF: таблицы, связи, атрибуты, ключи (типы данных можно не показывать). Проще всего — <b>диаграммой прямо в SSMS</b>: это «средствами СУБД», как в условии, и связи нарисуются сами. Запасной путь — бесплатный редактор diagrams.net.</p>
+<h3>Вариант А. Диаграмма базы данных в SSMS</h3>
+<div class="step"><span class="num">1</span><h4>Создать диаграмму</h4><div class="block action">Обозреватель объектов → база <code>Чудо_Обувь</code> → правой кнопкой по папке <b>«Диаграммы баз данных»</b> → <b>«Создать диаграмму баз данных»</b> → на вопрос о поддержке диаграмм — <b>Да</b> → отметьте <b>все 8 таблиц</b> → <b>Добавить</b>.</div></div>
+<div class="step"><span class="num">2</span><h4>Расставить таблицы</h4><div class="block action">Линии связей SSMS нарисует сам — по внешним ключам из раздела 7. Перетаскивайте таблицы мышкой за заголовок так, чтобы линии читались и не пересекались.</div></div>
+<div class="step"><span class="num">3</span><h4>Сохранить в PDF</h4><div class="block action">Правой кнопкой по пустому месту диаграммы → <b>«Копировать диаграмму в буфер обмена»</b> → вставьте в Word → <b>Файл → Сохранить как → PDF</b>. Второй способ: снимок экрана (<b>Win+Shift+S</b>) → вставить в Word → PDF.</div></div>
+<div class="block warn">Первичные ключи в диаграмме SSMS видны значком ключа, внешние — по линиям связей. Подпишите при желании стрелки (1:∞) — главное, чтобы в PDF были таблицы, поля и связи.</div>
+<h3>Вариант Б. diagrams.net (draw.io)</h3>
+<div class="step"><span class="num">1</span><h4>Открыть редактор</h4><div class="block action">Зайдите на <b>app.diagrams.net</b> → Create New Diagram → пустой чертёж (Blank) → Create. Устанавливать ничего не нужно — работает в браузере.</div></div>
+<div class="step"><span class="num">2</span><h4>Нарисовать таблицы</h4><div class="block action">В поиске фигур слева наберите <b>table</b> и перетащите на лист 8 заготовок. В каждой подпишите имя таблицы и поля; первичные ключи пометьте значком 🔑, внешние — ↗. Списки полей и связей берите из схемы в разделе 4 — можно копировать прямо с неё.</div></div>
+<div class="step"><span class="num">3</span><h4>Связи</h4><div class="block action">Протяните мышью линию от таблицы-потомка к таблице-родителю (всего 7 связей). Расставьте таблицы так, чтобы линии не пересекались.</div></div>
+<div class="step"><span class="num">4</span><h4>Экспорт в PDF</h4><div class="block action">Меню <b>File → Export as → PDF…</b> → Download. Если пункт недоступен: снимок экрана (<b>Win+Shift+S</b>) → вставьте в Word → <b>Файл → Сохранить как → PDF</b>.</div></div>
+<p>Что проверить: ☑ все 8 таблиц · ☐ связи между таблицами · ☐ названия полей · ☐ первичные ключи отмечены · ☐ файл — PDF.</p>
+</section><section id="script"><h2>10. Скрипт БД (с данными) — одним меню</h2>
+<p>По КИМ результаты нужно сохранить: «создать скрипт БД (с данными)». Это один текстовый файл <code>Чудо_Обувь.sql</code>, в котором и структура таблиц, и все данные. SSMS соберёт его сама — <b>писать команды не нужно</b>.</p>
+<div class="step"><span class="num">1</span><h4>Мастер скриптов</h4><div class="block action">В обозревателе объектов: правой кнопкой по базе <code>Чудо_Обувь</code> → <b>Задачи → Создать скрипты…</b> → <b>Далее</b>.</div></div>
+<div class="step"><span class="num">2</span><h4>Что скриптуем</h4><div class="block action">Выберите <b>«Скриптировать всю базу данных и все её объекты»</b> → <b>Далее</b>.</div></div>
+<div class="step"><span class="num">3</span><h4>Куда и что записывать</h4><div class="block action">Вариант вывода — <b>«Сохранить скрипты в указанном расположении»</b>, файл — <code>Чудо_Обувь.sql</code> (например, в папку <code>sql/</code>). Нажмите кнопку <b>«Дополнительно»</b> и найдите строку <b>«Типы данных для записи»</b> → выберите <b>«Схема и данные»</b> → <b>ОК</b> → <b>Далее</b> → <b>Готово</b>.</div>
+<div class="block warn">Без пункта «Схема и данные» в файле будет только структура таблиц без данных — типичная ошибка. Проверьте: откройте файл и убедитесь, что внутри есть и <code>CREATE TABLE</code>, и строки <code>INSERT</code> с вашими товарами.</div></div>
+<div class="step"><span class="num">4</span><h4>Проверка на чистой базе (по желанию)</h4><div class="block action">Правой кнопкой по папке <b>Базы данных</b> → <b>«Создать базу данных…»</b> → имя <code>Чудо_Обувь_Тест</code> → <b>ОК</b>. Затем <b>Файл → Открыть → Файл…</b> → ваш <code>Чудо_Обувь.sql</code> → на панели над редактором выберите тестовую базу → кнопка <b>«Выполнить»</b>. Ошибок быть не должно — именно так файл будет проверять оценщик.</div>
+<div class="block tip">Это запуск готового файла, а не написание кода: скрипт целиком сгенерировал SSMS. После проверки тестовую базу можно удалить (ПКМ → Удалить).</div></div>
+<p>Итог: в одном файле — структура всех 8 таблиц и все данные. Он сдаётся в репозиторий (раздел 11).</p>
+</section><section id="repo">
+      <h2>11. Сдача в репозиторий</h2>
+      <pre>Чудо_Обувь/
+├── README.md
+├── sql/
+│   └── Чудо_Обувь.sql
+├── er/
+│   └── ER-диаграмма.pdf
+└── import/
+    ├── Products.xlsx
+    ├── Sizes.xlsx
+    ├── StockItems.xlsx
+    ├── Users.xlsx
+    └── Orders.xlsx</pre>
+      <p>Загрузите на GitHub: <b>New repository</b> → <b>Upload files</b> → <b>Commit changes</b>.</p>
+    </section><section id="checklist">
+      <h2>Чек-лист для проверки: что сделали</h2>
+      <ul style="list-style:none;padding-left:0">
+        <li>☐ Все 8 таблиц созданы.</li>
+        <li>☐ Имена таблиц и полей на русском, в едином стиле (с заглавной буквы, через подчёркивание).</li>
+        <li>☐ PK стоят, IDENTITY включён.</li>
+        <li>☐ FK настроены через «Связи», правила обновления и удаления заданы.</li>
+        <li>☐ CHECK, UNIQUE, NOT NULL на месте.</li>
+        <li>☐ Схема в 3НФ.</li>
+        <li>☐ Данные: 3 роли, 3 категории, 35 размеров, 31 товар, 92 остатка, 20 пользователей, 10 заказов, 30 строк заказов.</li>
+        <li>☐ ER-диаграмма в PDF.</li>
+        <li>☐ Скрипт собран через «Задачи → Создать скрипты», тип записи — «Схема и данные».</li>
+        <li>☐ Скрипт проверен на чистой БД.</li>
+        <li>☐ Всё в репозитории.</li>
+        <li>☐ README.md есть.</li>
+      </ul>
+    </section><section id="errors">
+      <h2>Частые ошибки</h2>
+      <table>
+        <tr><th>Ошибка</th><th>Как исправить</th></tr>
+        <tr><td>Русские буквы → «?»</td><td>Вставляйте строки из Excel (xlsx), типы текста — <code>nvarchar</code>.</td></tr>
+        <tr><td>Дата вставляется ошибкой</td><td>Дата должна быть текстом вида <code>2026-04-02</code> (как в листе «Заказы»), тип столбца — <code>datetime2</code>.</td></tr>
+        <tr><td>FK не создаётся</td><td>Типы связываемых столбцов должны совпадать, родительская таблица — уже сохранена.</td></tr>
+        <tr><td>Заказов 30, а не 10</td><td>Вставили строки позиций как заказы. В «Заказы» — 10 строк листа «Заказы», в «Строки_заказов» — 30 строк листа «Строки_заказов».</td></tr>
+        <tr><td>Не хватает 36.5</td><td>Тип <code>decimal(4,1)</code>, а не <code>int</code>.</td></tr>
+        <tr><td>«Сохранение изменений запрещено»</td><td>Сервис → Параметры → Конструкторы → снять «Запретить сохранение изменений, требующих повторного создания таблицы».</td></tr>
+        <tr><td>Вставка падает или строки смещаются</td><td>В ячейке Excel перенос строки (Alt+Enter) или лишний пробел. В листах «Вставка_в_базу.xlsx» этого нет; свою таблицу чистите шагами 1–2 раздела 8.3.</td></tr>
+        <tr><td>Вставляется только одна строка</td><td>Старая SSMS вставляет диапазон не всегда: вставляйте построчно, одна строка Excel — одна вставка.</td></tr>
+        <tr><td>Скрипт только структура</td><td>В «Создать скрипты» нажмите «Дополнительно» → «Типы данных для записи» = «Схема и данные».</td></tr>
+        <tr><td>ER без ключей</td><td>Отметьте PK и FK явно.</td></tr>
+        <tr><td>Смешали стили имён</td><td>Единый стиль: русские имена с заглавной буквы и подчёркиванием (<code>Строки_заказов</code>), как в схеме.</td></tr>
+      </table>
+    </section></main>
+</div>
+
+<a href="#" class="top-link" title="Наверх">↑</a>
+
+<script src="../script.js"></script>
+</body>
+</html>

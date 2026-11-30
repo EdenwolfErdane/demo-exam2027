@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Код и формы программы — Разбор ДЭ 2027</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a href="index.html" class="nav-back">← К выбору задания</a>
+<div class="brand"><h1>Код и формы программы</h1><div class="sub">Готовая программа с пояснениями · упрощённая редакция</div></div>
+<button class="theme-toggle" id="themeToggle" title="Переключить тему"><span class="theme-icon">🌙</span><span class="theme-label">Тёмная</span></button></header>
+<div class="layout"><nav class="side"><h3>Содержание</h3>
+<a href="#about">Что это за программа</a>
+<a href="#download">Скачать</a>
+<a href="#start">Создать с нуля в Visual Studio</a>
+<a href="#deliver">Что сдавать: структура папки</a>
+<a href="#parts">Из чего состоит программа</a>
+<a href="#views">Как выглядят окна</a>
+<a href="#code1">Код: данные и запуск</a>
+<a href="#code2">Код: окна</a>
+</nav><main>
+
+<section id="about"><h2>Что это за программа</h2>
+<p>«Чудо Обувь» — готовое приложение для заказа обуви: <b>C# Windows Forms (.NET Framework 4.8)</b> + <b>Microsoft SQL Server LocalDB</b>. Это упрощённая редакция: минимум рукописного кода, максимум визуального создания форм в конструкторе Visual Studio. <b>В .cs-файлах нет ни одной SQL-команды</b> — все обращения к базе идут через типизированный набор данных <code>Чудо_ОбувьDataSet.xsd</code> и адаптеры таблиц, которые генерирует мастер.</p>
+<table><tr><th>Кто вошёл</th><th>Что может</th></tr>
+<tr><td>Гость (без входа)</td><td>смотреть каталог</td></tr>
+<tr><td>Авторизованный пользователь</td><td>каталог с поиском, фильтром и сортировкой; карточка товара; корзина; оформление заказа</td></tr>
+<tr><td>Менеджер</td><td>всё это + список заказов, состав заказа, добавление и удаление заказа, выбор клиента</td></tr>
+<tr><td>Администратор</td><td>всё менеджерское + смена даты заказа и удаление позиции заказа</td></tr></table>
+<p>Задание 5 (вариативная часть) добавляет персоналу окно <b>«Статистика заказов»</b>: таблица всех заказов с итоговыми суммами и пять показателей — количество заказов, общая выручка, средняя, максимальная и минимальная стоимости заказа. Пошаговый разбор — на странице <a href="tasks/task5.html">Задания 5</a>.</p>
+<p><b>Как окна открываются друг из друга:</b></p>
+<pre><code>Вход (LoginForm)
+   └── Каталог (MainForm) ──► Карточка товара (ProductForm) ──► «В заказ»
+          ├── Корзина (CartForm) ──► подтверждение → заказ в базе
+          └── Заказы (OrdersForm)        [менеджер, администратор]
+                 └── «Добавить» ──► Каталог (режим выбора) ──► Корзина ──► выбор клиента</code></pre>
+<p>Окно <b>Статистика заказов</b> (StatisticsForm) открывается из каталога по кнопке «Статистика» — только у менеджера и администратора.</p>
+</section>
+
+<section id="download"><h2>Скачать</h2>
+<div class="block action"><a href="downloads/ChudoObuv.zip" download><b>⬇ ChudoObuv.zip</b></a> — <b>архив — это по сути то, что студент сдаёт на экзамене</b>: программа (исходный код <code>*.cs</code> и <code>*.Designer.cs</code>, файл решения <code>.sln</code>, готовая локальная база <code>Чудо_Обувь.mdf</code>), скрипт БД <code>Database/Database.sql</code> (результат задания 1), <code>README.md</code> и руководство пользователя <code>Руководство_пользователя.docx</code>. Содержит все 5 заданий: каталог, заказы и окно «Статистика заказов».</div>
+<div class="block action"><a href="downloads/Руководство_пользователя.docx" download><b>⬇ Руководство_пользователя.docx</b></a> — <b>образец документации из задания 5</b>: назначение, вход, возможности, скриншоты. Замените скриншоты на снимки своей программы и сдайте вместе с кодом.</div>
+<div class="block action"><a href="downloads/Задания.docx" download><b>⬇ Задания.docx</b></a> — тексты всех 5 заданий в одном документе (то же, что читаете на экзамене, включая вариативную часть).</div>
+<div class="block action"><b>⬇ Материалы КИМ (приложения):</b> <a href="downloads/kim/Прил_1_ОЗ_КИМ_09.02.07-2-2027.docx" download>Прил_1 — предметная область</a> · <a href="downloads/kim/Прил_2_ОЗ_КИМ_09.02.07-2-2027.rar" download>Прил_2 — ресурсы и файлы импорта (rar)</a> · <a href="downloads/kim/Прил_3_ОЗ_КИМ_09.02.07-2-2027.docx" download>Прил_3 — руководство по стилю</a>. Это файлы, которые заказчик «прикладывает» к заданиям 1–2; прилагаются к разбору, чтобы работать было не в отрыве от КИМ.</div>
+<div class="block tip">В архиве — <b>исходный код</b>, готового <code>.exe</code> там нет. Программу собирают в Visual Studio: откройте <code>ChudoObuvOrders.sln</code> → <b>F5</b>. Никакого <code>.bat</code>-файла для сборки нет и быть не должно — по заданиям экзамена студент создаёт проект с нуля сам, поэтому важно уметь пройтись по шагам ниже.</div>
+</section>
+
+<section id="start"><h2>Как создать всё в Visual Studio</h2>
+<p>Программу собирают <b>только в Visual Studio</b> — никаких <code>.bat</code>-файлов и внешних компиляторов. Разбор соответствует <b>профильному уровню</b> ДЭ 09.02.07-2-2027: задания 1–4 — инвариативная часть, задание 5 — вариативная. Ниже — полный разбор по шагам: проект, база данных, таблицы, данные, набор данных, формы, код, запуск. Каждое действие — мышкой в меню Visual Studio и SQL Server; SQL-запросы писать не нужно.</p>
+
+<h3>Шаг 1. Создать проект</h3>
+<div class="block action"><b>Файл → Создать → Проект…</b> → в поиске введите <code>Windows Forms</code> → выберите шаблон <b>«Приложение Windows Forms (.NET Framework)»</b> (важно: именно «.NET Framework», не «.NET»/«.NET Core») → <b>Далее</b>.</div>
+<table><tr><th>Поле</th><th>Значение</th></tr>
+<tr><td>Имя проекта</td><td><code>ChudoObuvOrders</code></td></tr>
+<tr><td>Расположение</td><td>любая папка</td></tr>
+<tr><td>Платформа</td><td><b>.NET Framework 4.8</b></td></tr></table>
+<div class="block warn">Имя проекта обязательно <code>ChudoObuvOrders</code> — под этим именем мастер сохраняет строку подключения, которую читает <code>Чудо_ОбувьDataSet.Designer.cs</code> через <code>ChudoObuvOrders.Properties.Settings.Default.ConnectionString</code>.</div>
+
+<h3>Шаг 2. Добавить локальную базу данных</h3>
+<p>База хранится файлом <code>.mdf</code> прямо в папке проекта. Используется <b>LocalDB</b> — лёгкая версия SQL Server, встроенная в Visual Studio; имя сервера и права администратора не нужны.</p>
+<div class="block action">В «Обозревателе решений» ПКМ по проекту <code>ChudoObuvOrders</code> → <b>Добавить → Новый элемент…</b> (Ctrl+Shift+A) → найдите <b>«База данных на основе служб (SQL Server)»</b> → имя <code>Чудо_Обувь.mdf</code> → <b>Добавить</b>.</div>
+<div class="block action">Щёлкните по <code>Чудо_Обувь.mdf</code> в «Обозревателе решений» → <b>F4</b> → свойство <b>«Копировать в выходной каталог»</b> = <b>«Копировать более позднюю версию»</b> (Copy if newer). Без этого база не попадёт в <code>bin\Debug</code> и программа не запустится.</div>
+<p>Двойной клик по <code>Чудо_Обувь.mdf</code> — в «Серверном обозревателе» (слева) появится подключение <code>(LocalDB)\MSSQLLocalDB\…Чудо_Обувь.mdf</code>. База пока пустая — таблицы создадим на следующем шаге.</p>
+
+<h3>Шаг 3. Создать таблицы в конструкторе</h3>
+<p>Таблицы создаются мышкой в конструкторе SQL Server — прямо внутри Visual Studio. SQL писать не нужно.</p>
+<div class="block action">В «Серверном обозревателе» разверните подключение <code>Чудо_Обувь.mdf</code> → ПКМ по узлу <b>«Таблицы»</b> → <b>«Добавить новую таблицу»</b>.</div>
+<p>В открывшемся конструкторе задайте колонки таблицы: имя, тип данных, разрешить NULL. Для каждой таблицы:</p>
+<table><tr><th>Таблица</th><th>Колонки</th></tr>
+<tr><td><code>Роли</code></td><td><code>Код_роли</code> (int, IDENTITY, PK) · <code>Название_роли</code> (nvarchar(50), NOT NULL, UNIQUE)</td></tr>
+<tr><td><code>Пользователи</code></td><td><code>Код_пользователя</code> (int, IDENTITY, PK) · <code>Фамилия</code> (nvarchar(100)) · <code>Имя</code> (nvarchar(100)) · <code>Отчество</code> (nvarchar(100), NULL) · <code>Логин</code> (nvarchar(50), UNIQUE) · <code>Код_роли</code> (int, FK → Роли)</td></tr>
+<tr><td><code>Категории</code></td><td><code>Код_категории</code> (int, IDENTITY, PK) · <code>Название_категории</code> (nvarchar(100), UNIQUE)</td></tr>
+<tr><td><code>Товары</code></td><td><code>Код_товара</code> (int, IDENTITY, PK) · <code>Код_категории</code> (int, FK → Категории) · <code>Подкатегория</code> (nvarchar(100), NULL) · <code>Наименование</code> (nvarchar(255)) · <code>Производство</code> (nvarchar(150)) · <code>Описание</code> (nvarchar(MAX), NULL) · <code>Состав</code> (nvarchar(MAX), NULL) · <code>Изображение</code> (nvarchar(255), NULL) · <code>Цена</code> (decimal(10,2), CHECK ≥ 0)</td></tr>
+<tr><td><code>Размеры</code></td><td><code>Код_размера</code> (int, IDENTITY, PK) · <code>Размер</code> (decimal(4,1))</td></tr>
+<tr><td><code>Товарные_позиции</code></td><td><code>Код_позиции</code> (int, IDENTITY, PK) · <code>Код_товара</code> (int, FK → Товары) · <code>Код_размера</code> (int, FK → Размеры) · <code>Количество</code> (int)</td></tr>
+<tr><td><code>Заказы</code></td><td><code>Код_заказа</code> (int, IDENTITY, PK) · <code>Дата_заказа</code> (datetime2) · <code>Код_пользователя</code> (int, FK → Пользователи)</td></tr>
+<tr><td><code>Строки_заказов</code></td><td><code>Код_строки</code> (int, IDENTITY, PK) · <code>Код_заказа</code> (int, FK → Заказы) · <code>Код_позиции</code> (int, FK → Товарные_позиции) · <code>Количество</code> (int) · <code>Цена_за_единицу</code> (decimal(10,2))</td></tr></table>
+<div class="block tip">Первичный ключ: выделите колонку → ПКМ → <b>«Задать первичный ключ»</b>. IDENTITY — в панели «Свойства» колонки задайте <b>Is Identity</b> = Yes. Внешние ключи — ПКМ по таблице → <b>«Отношения»</b> → <b>«Добавить»</b> → укажите главную и подчинённую таблицы и ключевые колонки.</div>
+<p>После каждой таблицы нажмите <b>«Обновить»</b> (или Ctrl+S) — Visual Studio сгенерирует SQL и применит его к базе. Разверните узел «Таблицы» в «Серверном обозревателе» — увидите все 8 таблиц.</p>
+
+<h3>Шаг 4. Заполнить таблицы данными</h3>
+<p>Данные можно вводить прямо в таблицу: ПКМ по таблице в «Серверном обозревателе» → <b>«Показать данные таблицы»</b> → откроется сетка, где можно вводить строки вручную. Для больших объёмов удобнее импортировать из Excel: скопируйте столбцы из Excel и вставьте в сетку (Ctrl+V).</p>
+<div class="block action">Минимум данных для проверки программы: 3 роли (Администратор, Менеджер, Авторизованный пользователь), 8 пользователей (логины <code>isivanov</code>, <code>papetrov</code>, <code>asidorova</code> и др.), 4 категории, 5–10 товаров, размеры 35–45, товарные позиции с остатками.</div>
+<div class="block tip">Подробный разбор импорта из Excel — в <a href="tasks/task1.html#excel">Задании 1, раздел 8</a>. Файлы для импорта — в <code>downloads/excel/</code> на главной странице.</div>
+
+<h3>Шаг 5. Диаграмма базы данных</h3>
+<p>Для ER-диаграммы (требование Задания 1): в «Серверном обозревателе» ПКМ по узлу <b>«Диаграммы баз данных»</b> → <b>«Добавить новую диаграмму»</b> → выделите все 8 таблиц → <b>«Добавить»</b>. Visual Studio нарисует схему со связями. Сохраните диаграмму, а для PDF — сделайте снимок экрана и распечатайте в PDF (или экспортируйте через diagrams.net).</p>
+
+<h3>Шаг 6. Создать типизированный набор данных</h3>
+<p>Набор данных — это «карта» базы для программы: классы таблиц, адаптеры с командами <code>Fill</code>/<code>Update</code> и связи между таблицами. Мастер Visual Studio генерирует весь этот код автоматически — SQL писать не нужно.</p>
+<div class="block action">ПКМ по проекту → <b>Добавить → Новый элемент…</b> → найдите <b>«Набор данных»</b> → имя <code>Чудо_ОбувьDataSet.xsd</code> → <b>Добавить</b>.</div>
+<div class="block action">В открывшемся дизайнере перетащите из «Серверного обозревателя» (узел <code>Чудо_Обувь.mdf</code> → «Таблицы») все 8 таблиц по одной на холст. Мастер создаст <code>TableAdapter</code> для каждой таблицы с командами <code>Fill</code> и <code>Update</code>, и автоматически настроит связи между таблицами по внешним ключам.</div>
+<div class="block tip">Если связи не появились — ПКМ по таблице в дизайнере → <b>«Добавить отношение»</b> → укажите родительскую и дочернюю таблицы и ключевые колонки. Всего 7 связей: <code>Роли → Пользователи</code>, <code>Категории → Товары</code>, <code>Товары → Товарные_позиции</code>, <code>Размеры → Товарные_позиции</code>, <code>Пользователи → Заказы</code>, <code>Заказы → Строки_заказов</code>, <code>Товарные_позиции → Строки_заказов</code>.</div>
+<p>Сохраните <code>.xsd</code>. Visual Studio сгенерирует <code>Чудо_ОбувьDataSet.Designer.cs</code> — в нём будут классы <code>Чудо_ОбувьDataSet</code>, <code>ЗаказыDataTable</code>, <code>ПользователиTableAdapter</code> и т. д.</p>
+
+<h3>Шаг 7. Проверить строку подключения</h3>
+<p>Когда вы перетаскиваете таблицы в набор данных, мастер сам создаёт параметр приложения <code>ConnectionString</code> в <code>Properties/Settings.settings</code> и <code>App.config</code>. Строка должна выглядеть так:</p>
+<pre><code>Data Source=(LocalDB)\MSSQLLocalDB;
+AttachDbFilename=|DataDirectory|\Чудо_Обувь.mdf;
+Integrated Security=True;Connect Timeout=30</code></pre>
+<div class="block warn">Если строка другая — откройте <code>App.config</code> текстовым редактором и приведите к виду выше. <code>|DataDirectory|</code> подставляет папку с <code>.exe</code> (при запуске из Visual Studio — <code>bin\Debug</code>).</div>
+
+<h3>Шаг 8. Добавить ссылки на сборки</h3>
+<div class="block action">ПКМ по «Ссылки» (References) в «Обозревателе решений» → <b>«Добавить ссылку…»</b> → отметьте:</div>
+<ul><li><code>System.Configuration</code> — нужен, чтобы <code>Settings.Default</code> находил строку подключения;</li>
+<li><code>System.Data.DataSetExtensions</code> — нужен для LINQ по строкам <code>DataTable</code>.</li></ul>
+<p>Остальные ссылки (<code>System</code>, <code>System.Data</code>, <code>System.Drawing</code>, <code>System.Windows.Forms</code>, <code>System.Xml</code>) добавляет сам шаблон проекта.</p>
+
+<h3>Шаг 9. Добавить ресурсы</h3>
+<div class="block action">ПКМ по проекту → <b>Добавить → Новая папка</b> → имя <code>Resources</code>; внутри ещё <code>Images</code>. ПКМ по <code>Resources</code> → <b>Добавить → Существующий элемент…</b> → выберите <code>chudo_obuv.ico</code>, <code>chudo_obuv.png</code>, <code>picture.png</code>. В <code>Images</code> — все фотографии товаров.</div>
+<div class="block action">Выделите все файлы в <code>Resources</code> (Shift+клик) → <b>F4</b> → <b>«Копировать в выходной каталог»</b> = <b>«Копировать более позднюю версию»</b> (Copy if newer). Без этого программа упадёт с «файл не найден».</div>
+<div class="block action">ПКМ по проекту → <b>«Свойства»</b> → вкладка <b>«Приложение»</b> → <b>«Значок»</b> → выберите <code>chudo_obuv.ico</code>.</div>
+
+<h3>Шаг 10. Создать формы</h3>
+<p>Создайте 6 форм и 1 пользовательский элемент управления: ПКМ по проекту → <b>Добавить → Форма Windows Forms…</b> (для <code>ProductCard</code> — «Пользовательский элемент управления»).</p>
+<table><tr><th>Файл</th><th>Тип</th><th>За что отвечает</th></tr>
+<tr><td><code>LoginForm</code></td><td>Form</td><td>вход по логину и «Без входа»</td></tr>
+<tr><td><code>MainForm</code></td><td>Form</td><td>каталог: поиск, фильтр, сортировка, скидка</td></tr>
+<tr><td><code>ProductCard</code></td><td>UserControl</td><td>карточка товара в каталоге</td></tr>
+<tr><td><code>ProductForm</code></td><td>Form</td><td>просмотр товара, выбор размера и количества</td></tr>
+<tr><td><code>CartForm</code></td><td>Form</td><td>корзина и оформление заказа</td></tr>
+<tr><td><code>OrdersForm</code></td><td>Form</td><td>заказы: список, состав, удаление, дата, позиции</td></tr>
+<tr><td><code>StatisticsForm</code></td><td>Form</td><td>статистика заказов (Задание 5)</td></tr></table>
+<p>На каждой форме в конструкторе расставьте элементы мышкой (кнопки, поля, таблицы) из «Панели элементов» (Toolbox) и задайте свойства в окне «Свойства» (F4): текст, шрифт, цвет, привязки событий. Подробные таблицы свойств для каждой формы — в разборе <a href="tasks/task2.html#forms">Задания 2 (раздел 8)</a> и <a href="tasks/task3.html#forms">Задания 3</a>.</p>
+<div class="block warn">Файл <code>Form1.cs</code>, созданный студией по умолчанию, удалите: ПКМ по нему → <b>«Удалить»</b>.</div>
+
+<h3>Шаг 11. Скопировать логику форм</h3>
+<p>Код форм (обработчики кнопок, заполнение данными через адаптеры) скопируйте из соответствующих <code>.cs</code> файлов архива <code>ChudoObuv.zip</code> — там всего 6 коротких файлов по 30–90 строк каждый. Файлы <code>Session.cs</code> и <code>Program.cs</code> — целиком. Внешний вид окон в этих файлах не задаётся — он настроен мышкой в конструкторе.</p>
+<div class="block tip">Полный код всех форм с пояснениями — ниже на этой странице, в разделе <a href="#code2">«Код: окна»</a>.</div>
+
+<h3>Шаг 12. Запустить</h3>
+<div class="block action"><b>F5</b> — проект соберётся и запустится. Откроется окно входа. Логины: <code>isivanov</code> (администратор), <code>papetrov</code> (менеджер), <code>asidorova</code> (пользователь) — вход без пароля.</div>
+<table><tr><th>Ошибка</th><th>Причина</th><th>Решение</th></tr>
+<tr><td>«Cannot open database»</td><td>база не создана или строка подключения неверная</td><td>проверьте <code>App.config</code> — должен быть <code>AttachDbFilename=|DataDirectory|\Чудо_Обувь.mdf</code>; убедитесь, что <code>Чудо_Обувь.mdf</code> есть в проекте</td></tr>
+<tr><td>«файл не найден» / «Could not find file»</td><td>рядом с <code>.exe</code> в <code>bin\Debug</code> нет папки <code>Resources</code></td><td>проверьте у файлов в <code>Resources</code> свойство <b>«Копировать в выходной каталог»</b> = <b>«Копировать более позднюю версию»</b></td></tr>
+<tr><td>пустое окно каталога</td><td>база пустая или таблицы не заполнены</td><td>проверьте данные в таблицах: ПКМ по таблице → <b>«Показать данные таблицы»</b></td></tr>
+<tr><td>CS0117 «Settings» не содержит «Default»</td><td><code>Properties/Settings.Designer.cs</code> сгенерирован неправильно</td><td>удалите <code>Settings.Designer.cs</code>, откройте <code>Settings.settings</code> дизайнером, сохраните — студия перегенерирует файл</td></tr></table>
+
+<h3>Шаг 13. Создать скрипт базы данных</h3>
+<p>Для сдачи (Задание 1) нужен скрипт БД со структурой и данными. Создать его — одним меню:</p>
+<div class="block action">В «Серверном обозревателе» ПКМ по подключению <code>Чудо_Обувь.mdf</code> → <b>«Задачи → Создать скрипты…»</b> → в мастере: выберите все таблицы → на вкладке «Дополнительно» задайте <b>«Тип данных для записи»</b> = <b>«Данные и схема»</b> (Types of data to script = Schema and data) → <b>«Далее»</b> → сохраните в файл <code>Database.sql</code>.</div>
+<p>Положите <code>Database.sql</code> в папку <code>Database/</code> в корне репозитория — это и есть результат Задания 1.</p>
+
+<h3>Шаг 14. Собрать Release-версию</h3>
+<p>Для сдачи нужна папка <code>Bin/</code> с исполняемыми файлами. Сверху в Visual Studio выберите конфигурацию <b>Release</b> → <b>«Сборка → Собрать решение»</b> (Build → Build Solution, Ctrl+Shift+B). Готовые файлы — в <code>bin\Release</code>; скопируйте всё содержимое в папку <code>Bin/</code> репозитория. Рядом с <code>.exe</code> должны лежать <code>ChudoObuvOrders.exe.config</code>, <code>Чудо_Обувь.mdf</code>, <code>Чудо_Обувь_log.ldf</code> и папка <code>Resources/</code>.</p>
+<div class="block tip">Подробный разбор сдачи репозитория — на странице <a href="tasks/task1.html#repo">Задания 1, раздел 11</a>.</div>
+</section>
+
+<section id="deliver"><h2>Что сдавать: структура папки</h2>
+<p>По КИМ все практические результаты загружаются в <b>репозиторий</b>, который предоставят на экзамене. Результаты нужно загружать <b>по ходу работы</b>, а не в конце.</p>
+<pre><code>ChudoObuvOrders/                          ← корень репозитория
+├── README.md                             ← описание функциональности (обязательно)
+├── ER_Чудо_Обувь.pdf                     ← ER-диаграмма
+├── Database/
+│   └── Database.sql                      ← скрипт БД: таблицы + данные
+├── Import/                               ← подготовленные файлы Excel/CSV для импорта
+├── Source/                               ← исходный код (папками, НЕ архивом)
+│   ├── ChudoObuvOrders.sln
+│   └── ChudoObuvOrders/
+│       ├── ChudoObuvOrders.csproj
+│       ├── App.config                    ← строка подключения к локальной базе
+│       ├── Чудо_Обувь.mdf   Чудо_Обувь_log.ldf   ← локальная база
+│       ├── Чудо_ОбувьDataSet.xsd         ← типизированный набор данных
+│       ├── Program.cs   Session.cs
+│       ├── LoginForm.cs      LoginForm.Designer.cs      LoginForm.resx
+│       ├── MainForm.cs       MainForm.Designer.cs       MainForm.resx
+│       ├── ProductCard.cs    ProductCard.Designer.cs
+│       ├── ProductForm.cs    ProductForm.Designer.cs    ProductForm.resx
+│       ├── CartForm.cs       CartForm.Designer.cs       CartForm.resx
+│       ├── OrdersForm.cs     OrdersForm.Designer.cs     OrdersForm.resx
+│       ├── StatisticsForm.cs StatisticsForm.Designer.cs StatisticsForm.resx
+│       ├── Properties/                   ← Settings.Designer.cs, Settings.settings
+│       └── Resources/                    ← иконка, логотип, picture.png, Images/
+└── Bin/                                  ← исполняемые файлы
+    ├── ChudoObuvOrders.exe
+    ├── ChudoObuvOrders.exe.config        ← строка подключения для .exe
+    ├── Чудо_Обувь.mdf   Чудо_Обувь_log.ldf
+    └── Resources/                        ← те же картинки рядом с .exe
+Руководство_пользователя.docx           ← задание 5: 1–2 страницы, ≥ 3 скриншотов своей программы</code></pre>
+<table><tr><th>Что</th><th>Откуда взять</th></tr>
+<tr><td><code>README.md</code></td><td>создайте сами: что умеет программа, роли, как запустить (образец — в архиве)</td></tr>
+<tr><td><code>ER_Чудо_Обувь.pdf</code></td><td>диаграмма базы данных в Visual Studio (Серверный обозреватель → Чудо_Обувь.mdf → Диаграммы баз данных) или diagrams.net: схема по разбору задания 1 → экспорт в PDF</td></tr>
+<tr><td><code>Database/Database.sql</code></td><td>скрипт со структурой и данными: студент создаёт сам через «Задачи → Создать скрипты» (разбор задания 1, раздел 10; в архиве программы — образец результата)</td></tr>
+<tr><td><code>Source/</code></td><td>папка решения Visual Studio целиком, кроме <code>bin</code>, <code>obj</code>, <code>.vs</code></td></tr>
+<tr><td><code>Bin/</code></td><td>Visual Studio: сверху выберите <b>Release</b> → <b>Build → Build Solution</b> → скопируйте содержимое <code>Source\ChudoObuvOrders\bin\Release</code></td></tr>
+<tr><td><code>Руководство_пользователя.docx</code></td><td>задание 5: назначение, вход, функции + 3 скриншота своей программы (образец — в разделе «Скачать»)</td></tr></table>
+<div class="block warn">Что <b>не</b> нужно: архивы (.zip) вместо папок; папки <code>.vs</code>, <code>obj</code>; пароли и личные данные; <code>.bat</code>-файлы для сборки — по заданиям проект собирают в Visual Studio.</div>
+</section>
+
+<section id="parts"><h2>Из чего состоит программа</h2>
+<table><tr><th>Файл</th><th>За что отвечает</th></tr>
+<tr><td><code>Program.cs</code></td><td>запуск: окно входа → каталог; «Выйти» возвращает ко входу</td></tr>
+<tr><td><code>Session.cs</code></td><td>кто вошёл (<code>UserId</code>, роль), права, корзина и общая копия данных программы — экземпляр <code>Чудо_ОбувьDataSet</code></td></tr>
+<tr><td><code>LoginForm</code></td><td>окно входа по логину и «Без входа»</td></tr>
+<tr><td><code>MainForm</code></td><td>каталог: поиск, фильтр, сортировка, скидка</td></tr>
+<tr><td><code>ProductCard</code></td><td>одна карточка товара в каталоге (подсветка, «много/мало», картинка)</td></tr>
+<tr><td><code>ProductForm</code></td><td>форма просмотра товара и выбор размера</td></tr>
+<tr><td><code>CartForm</code></td><td>корзина и оформление заказа</td></tr>
+<tr><td><code>OrdersForm</code></td><td>заказы: список, состав, удаление, дата, позиции</td></tr>
+<tr><td><code>StatisticsForm</code></td><td>статистика заказов (задание 5): таблица всех заказов + 5 показателей</td></tr>
+<tr><td><code>Чудо_ОбувьDataSet.xsd</code></td><td>тиизированный набор данных: схема таблиц и адаптеры с командами <code>Fill</code>/<code>Update</code> — генерируется мастером VS</td></tr>
+<tr><td><code>Чудо_ОбувьDataSet.Designer.cs</code></td><td>код набора данных — генерируется из <code>.xsd</code> автоматически</td></tr>
+<tr><td><code>*.Designer.cs</code></td><td>внешний вид окон — их создаёт Visual Studio, когда вы рисуете форму мышкой; писать вручную не нужно (лежат в архиве)</td></tr>
+<tr><td><code>Resources/</code></td><td>иконка, логотип, заглушка <code>picture.png</code>, фото товаров</td></tr>
+<tr><td><code>App.config</code></td><td>строка подключения к локальной базе (создаётся мастером Visual Studio)</td></tr></table>
+<div class="block tip">Все обращения к базе — через адаптеры таблиц из <code>Чудо_ОбувьDataSet.xsd</code>: метод <code>Fill(таблица)</code> читает из базы, метод <code>Update(таблица)</code> записывает изменения. В рукописных <code>.cs</code> нет ни одного слова <code>SELECT</code>, <code>INSERT</code> или <code>SqlCommand</code> — это и есть «упрощённая редакция».</div>
+</section>
+
+<section id="views"><h2>Как выглядят окна</h2>
+<p>Имя в скобках — файл формы. Цвета и шрифты в реальной программе: бирюзовая шапка <code>#70B2AF</code>, фон панелей <code>#F6FAF8</code>, основной шрифт <i>Segoe UI</i>.</p>
+
+<h3>Вход <code>LoginForm</code></h3>
+<div class="win-mock">
+<div class="wm-titlebar" style="background:#70B2AF;color:#fff"><b>Чудо Обувь</b> · Система заказа обуви · вход</div>
+<div class="wm-body" style="background:#F6FAF8">
+  <div style="font:600 14px 'Segoe UI';color:#243238;margin:14px 0 6px">Логин</div>
+  <div class="wm-input">введите логин</div>
+  <div style="margin-top:14px"><span class="wm-btn-primary">Войти</span> <span class="wm-btn-outline">Без входа</span></div>
+  <div style="margin-top:18px;font:9pt 'Segoe UI';color:#60747A">isivanov — администратор · papetrov — менеджер · asidorova — пользователь. Вход без пароля.</div>
+</div></div>
+
+<h3>Каталог <code>MainForm</code></h3>
+<div class="win-mock">
+<div class="wm-titlebar" style="background:#70B2AF;color:#fff"><b>Чудо Обувь — Каталог</b></div>
+<div class="wm-body" style="background:#70B2AF;color:#fff;padding:10px 14px">
+  <div style="font:600 14px 'Segoe UI Semibold'">Каталог обуви</div>
+  <div style="margin-top:6px"><span class="wm-input" style="background:#fff;color:#777">Поиск</span>
+  <span class="wm-input" style="background:#fff;color:#777">Сортировка ▾</span>
+  <span class="wm-input" style="background:#fff;color:#777">Все категории ▾</span>
+  <span class="wm-btn-light">Корзина (0)</span>
+  <span class="wm-btn-dark">Заказы</span>
+  <span class="wm-btn-dark">Статистика</span>
+  <span class="wm-btn-accent">Выйти</span></div>
+</div>
+<div style="background:#F6FAF8;padding:12px">
+  <div class="wm-card"><img src="img/p1.png" style="width:54px;height:54px;object-fit:contain"><div><b>Производство | Наименование</b><br>Категория · Состав<br><b style="color:#308890">1 643 ₽</b> · много</div></div>
+  <div class="wm-card" style="background:#ff8080"><img src="img/picture.png" style="width:54px;height:54px;object-fit:contain"><div><b>Производство | Наименование</b><br>Категория · Состав<br><b style="color:#308890">3 000 ₽</b> · мало</div></div>
+</div></div>
+
+<h3>Просмотр товара <code>ProductForm</code></h3>
+<div class="win-mock">
+<div class="wm-titlebar" style="background:#70B2AF;color:#fff"><b>Чудо Обувь — Карточка</b></div>
+<div class="wm-body" style="background:#F6FAF8;display:flex;gap:14px">
+  <div style="width:140px;height:140px;border:1px solid #ccc;background:#fff;display:flex;align-items:center;justify-content:center"><img src="img/p1.png" style="width:120px;object-fit:contain"></div>
+  <div style="flex:1"><div style="font:600 16px 'Segoe UI Semibold';color:#243238">Наименование</div>
+  <div style="color:#60747A;font:10pt 'Segoe UI'">Производство: Производство<br>Категория: Категория</div>
+  <div style="font:600 18px 'Segoe UI Semibold';color:#308890;margin:6px 0">Цена со скидкой: 1 643 ₽</div>
+  <div style="color:#243238;font:10pt 'Segoe UI'">Состав: состав материала</div></div>
+</div>
+<div style="background:#F6FAF8;padding:8px 14px;color:#243238;font:10pt 'Segoe UI'">Описание товара — две-три строки с деталями.</div>
+<div style="background:#F6FAF8;padding:6px 14px;color:#308890;font:600 10pt 'Segoe UI Semibold'">Размерный ряд: 20 – 25</div>
+<div style="background:#F6FAF8;padding:6px 14px"><span style="font:600 10pt 'Segoe UI Semibold';color:#243238">Доступные размеры</span>
+<span class="wm-input" style="background:#fff;color:#777;display:inline-block;min-width:90px">22 ▾</span>
+<span style="font:600 10pt 'Segoe UI Semibold';color:#243238;margin-left:14px">Кол-во</span>
+<span class="wm-input" style="background:#fff;color:#777;display:inline-block;min-width:60px">1</span></div>
+<div style="background:#F6FAF8;padding:10px 14px"><span class="wm-btn-primary">В заказ</span> <span class="wm-btn-outline">Назад</span></div>
+</div>
+
+<h3>Корзина <code>CartForm</code></h3>
+<div class="win-mock">
+<div class="wm-titlebar" style="background:#70B2AF;color:#fff"><b>Чудо Обувь — Корзина</b></div>
+<div class="wm-body" style="background:#F6FAF8;padding:12px">
+<table border=1 cellpadding=4 style="border-collapse:collapse;background:#fff;width:100%">
+<tr style="background:#70B2AF;color:#fff"><th>Name</th><th>Size</th><th>Qty</th><th>Price</th></tr>
+<tr><td>Кроссовки</td><td>22</td><td>1</td><td>1643</td></tr></table>
+<div style="margin-top:10px"><span class="wm-input" style="background:#fff;color:#777;display:inline-block;min-width:60px">1</span>
+<span class="wm-btn-outline">Изменить кол-во</span>
+<span class="wm-btn-danger">Удалить позицию</span></div>
+<div style="margin-top:10px"><span style="font:600 10pt 'Segoe UI Semibold'">Клиент</span>
+<span class="wm-input" style="background:#fff;color:#777;display:inline-block;min-width:200px">Сидорова Анна ▾</span> <small style="color:#60747A">(менеджер/админ)</small></div>
+<div style="margin-top:12px"><span class="wm-btn-primary">Подтвердить</span> <span class="wm-btn-outline" style="border-color:#ff8080;color:#c84646">Отказаться</span> <span class="wm-btn-accent">Назад</span></div>
+</div></div>
+
+<h3>Заказы <code>OrdersForm</code></h3>
+<div class="win-mock">
+<div class="wm-titlebar" style="background:#70B2AF;color:#fff"><b>Чудо Обувь — Заказы</b></div>
+<div class="wm-body" style="background:#F6FAF8;padding:12px">
+<table border=1 cellpadding=4 style="border-collapse:collapse;background:#fff;width:100%">
+<tr style="background:#70B2AF;color:#fff"><th>Номер</th><th>Дата</th><th>Клиент</th></tr>
+<tr><td>1</td><td>02.04.2026</td><td>Сидорова Анна</td></tr></table>
+<div style="margin-top:10px"><span class="wm-btn-danger">Удалить заказ</span> <span class="wm-btn-primary">Добавить</span>
+<span class="wm-input" style="background:#fff;color:#777;display:inline-block;min-width:120px">02.04.2026</span> <span class="wm-btn-accent">Сменить дату</span></div>
+<table border=1 cellpadding=4 style="border-collapse:collapse;background:#fff;width:100%;margin-top:10px">
+<tr style="background:#308890;color:#fff"><th>Модель</th><th>Размер</th><th>Кол-во</th><th>Цена</th></tr>
+<tr><td>Производство | Кроссовки</td><td>22</td><td>1</td><td>1643</td></tr></table>
+<div style="margin-top:8px;display:flex;justify-content:space-between"><b style="font:600 12pt 'Segoe UI Semibold';color:#308890">Итого: 1 643,00 ₽</b>
+<span class="wm-btn-danger">Удалить позицию</span></div>
+</div></div>
+
+<h3>Статистика заказов <code>StatisticsForm</code></h3>
+<div class="win-mock">
+<div class="wm-titlebar" style="background:#70B2AF;color:#fff"><b>Чудо Обувь — Статистика заказов</b></div>
+<div class="wm-body" style="background:#fff;padding:12px">
+<table border=1 cellpadding=4 style="border-collapse:collapse;background:#fff;width:100%">
+<tr style="background:#f0f0f0"><th>Номер</th><th>Дата</th><th>Клиент</th><th>Сумма</th></tr>
+<tr><td>1</td><td>02.04.2026</td><td>Сидорова Анна</td><td>4980,00</td></tr>
+<tr><td>2</td><td>05.04.2026</td><td>Павлова Елена</td><td>32500,00</td></tr>
+<tr><td>3</td><td>08.04.2026</td><td>Васильева Ольга</td><td>33360,00</td></tr></table>
+<div style="margin-top:14px;font-weight:700">Всего заказов: 10<span style="margin-left:24px">Общая выручка: 341 770,00 ₽</span><span style="margin-left:24px">Средняя стоимость: 34 177,00 ₽</span><br><span style="margin-top:8px;display:inline-block">Максимальная стоимость: 62 395,00 ₽</span><span style="margin-left:24px">Минимальная стоимость: 4 980,00 ₽</span></div>
+<div style="text-align:right;margin-top:12px"><span style="display:inline-block;background:#efefef;color:#000;border:1px solid #999;padding:5px 20px">Назад</span></div>
+</div></div>
+<p>Окно собрано по тексту задания, без дизайна: таблица всех заказов (номер, дата, ФИО клиента, итоговая сумма) и пять показателей под ней — количество, выручка, средняя, максимальная и минимальная стоимости заказа. Шрифт формы — Calibri, 10pt; фон белый.</p>
+
+<style>
+.win-mock{border:1px solid #888;max-width:640px;margin:10px 0;font:13px 'Segoe UI',sans-serif;background:#fff;overflow:hidden;border-radius:6px}
+.wm-titlebar{padding:8px 14px;font-weight:600}
+.wm-body{padding:10px 14px}
+.wm-input{display:inline-block;border:1px solid #888;padding:3px 10px;margin-right:4px;vertical-align:middle;border-radius:3px}
+.wm-btn-primary{display:inline-block;background:#70B2AF;color:#fff;padding:6px 16px;border-radius:4px;margin-right:6px;font-weight:600}
+.wm-btn-outline{display:inline-block;background:#fff;color:#308890;border:1px solid #70B2AF;padding:6px 16px;border-radius:4px;margin-right:6px;font-weight:600}
+.wm-btn-light{display:inline-block;background:#fff;color:#308890;padding:6px 12px;border-radius:4px;margin-right:6px;font-weight:600}
+.wm-btn-dark{display:inline-block;background:#308890;color:#fff;padding:6px 12px;border-radius:4px;margin-right:6px;font-weight:600}
+.wm-btn-accent{display:inline-block;background:#FFC457;color:#243238;padding:6px 16px;border-radius:4px;margin-right:6px;font-weight:600}
+.wm-btn-danger{display:inline-block;background:#ff8080;color:#fff;padding:6px 12px;border-radius:4px;margin-right:6px;font-weight:600}
+.wm-card{display:flex;gap:8px;border:1px solid #ccc;padding:8px;margin-top:6px;background:#fff;border-radius:4px;font:13px 'Segoe UI'}
+</style>
+</section>
+
+<section id="code1"><h2>Код: данные и запуск</h2>
+
+<h3><code>Session.cs</code> — Кто вошёл, корзина и общая копия данных</h3>
+<ul>
+<li><code>Session.Data</code> — единственный на программу экземпляр типизированного набора данных <code>Чудо_ОбувьDataSet</code>. Адаптеры таблиц заполняют его через <code>Fill</code>; в этой же копии код форм меняет строки и вызывает <code>Update</code>.</li>
+<li><code>Cart</code> — корзина как <code>BindingList&lt;CartLine&gt;</code>; таблица корзины в <code>CartForm</code> привязана к ней напрямую.</li>
+<li>Свойства <code>IsAuth</code>, <code>IsAdmin</code>, <code>IsStaff</code> — проверка роли по строке <code>Session.Role</code>; их используют формы, чтобы прятать/показывать кнопки.</li>
+</ul>
+<pre><code>using System.ComponentModel;
+using ChudoObuvOrders;
+
+// Одна строка корзины.
+public class CartLine
+{
+    public int StockItemId { get; set; }
+    public string Name { get; set; }
+    public decimal Size { get; set; }
+    public int Qty { get; set; }
+    public decimal Price { get; set; }
+}
+
+// Кто вошёл, корзина и одна общая копия данных программы.
+// Данные в неё кладут адаптеры из мастера (Чудо_ОбувьDataSet.xsd) — Fill, без SQL-команд.
+public static class Session
+{
+    public static readonly Чудо_ОбувьDataSet Data = new Чудо_ОбувьDataSet();
+
+    public static int UserId;
+    public static string FullName = "";
+    public static string Role = "";
+    public static bool LoggedOut;
+    public static BindingList&lt;CartLine&gt; Cart = new BindingList&lt;CartLine&gt;();
+
+    public static bool IsAuth { get { return UserId &gt; 0; } }
+    public static bool IsAdmin { get { return Role.StartsWith("Админ"); } }
+    public static bool IsStaff { get { return IsAdmin || Role.StartsWith("Менед"); } }
+
+    public static void Clear()
+    {
+        UserId = 0; FullName = ""; Role = "";
+        Cart.Clear();
+    }
+}</code></pre>
+
+<h3><code>Program.cs</code> — Запуск программы</h3>
+<ul>
+<li>Цикл «вход → каталог → выход»: пока пользователь не закрыл окно входа крестиком и не вышел из каталога кнопкой «Выйти», программа крутится.</li>
+<li>Кнопка «Без входа» в <code>LoginForm</code> возвращает <code>DialogResult.OK</code>, но <code>Session.UserId</code> остаётся 0 — формы сами прячут лишнее по <code>Session.IsAuth</code>.</li>
+</ul>
+<pre><code>using System;
+using System.Windows.Forms;
+
+static class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        Application.EnableVisualStyles();
+        while (true)
+        {
+            // 1) окно входа; закрыли крестиком — выходим
+            using (var login = new LoginForm())
+                if (login.ShowDialog() != DialogResult.OK) break;
+            // 2) главное окно; если нажали «Выйти» — снова вход
+            Session.LoggedOut = false;
+            using (var main = new MainForm())
+                main.ShowDialog();
+            if (!Session.LoggedOut) break;
+        }
+    }
+}</code></pre>
+</section>
+
+<section id="code2"><h2>Код: окна</h2>
+<p>Все формы — без SQL-запросов. Чтение из базы — <code>адаптер.Fill(таблица)</code>, запись — <code>адаптер.Update(таблица)</code>. Поиск и фильтрация — по <code>DataView</code> в памяти. Суммы и итоги — обычными циклами по строкам таблицы.</p>
+
+<h3><code>LoginForm.cs</code> — Вход по логину</h3>
+<ul>
+<li>Адаптер <code>ПользователиTableAdapter</code> заполняет таблицу <code>Пользователи</code>; адаптер <code>РолиTableAdapter</code> — таблицу <code>Роли</code>. Связь между ними в наборе уже есть (FK), поэтому у строки пользователя есть навигационное свойство <code>РолиRow</code>.</li>
+<li>Поиск строки по логину — простой цикл <code>foreach</code> по <code>ds.Пользователи</code> с <code>string.Equals(..., OrdinalIgnoreCase)</code>.</li>
+</ul>
+<pre><code>using System;
+using System.Windows.Forms;
+using ChudoObuvOrders;
+using ChudoObuvOrders.Чудо_ОбувьDataSetTableAdapters;
+
+public partial class LoginForm : Form
+{
+    public LoginForm() { InitializeComponent(); }
+
+    private void btnOk_Click(object sender, EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(txtLogin.Text))
+        {
+            MessageBox.Show("Введите логин из списка пользователей и нажмите «Войти».", "Ошибка входа",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        var ds = Session.Data;
+        new ПользователиTableAdapter().Fill(ds.Пользователи);
+        new РолиTableAdapter().Fill(ds.Роли);
+
+        string login = txtLogin.Text.Trim();
+        Чудо_ОбувьDataSet.ПользователиRow user = null;
+        foreach (var u in ds.Пользователи)
+            if (string.Equals(u.Логин, login, StringComparison.OrdinalIgnoreCase)) { user = u; break; }
+
+        if (user == null)
+        {
+            MessageBox.Show("Пользователь не найден. Проверьте логин.", "Ошибка входа",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        Session.UserId = user.Код_пользователя;
+        Session.FullName = user.Фамилия + " " + user.Имя + (user.IsОтчествоNull() ? "" : " " + user.Отчество);
+        Session.Role = user.РолиRow == null ? "" : user.РолиRow.Название_роли;
+        DialogResult = DialogResult.OK;
+    }
+
+    private void btnGuest_Click(object sender, EventArgs e) { DialogResult = DialogResult.OK; }
+}</code></pre>
+
+<h3><code>MainForm.cs</code> — Каталог</h3>
+<ul>
+<li>Адаптеры таблиц <code>Товары</code>, <code>Категории</code>, <code>Товарные_позиции</code>, <code>Строки_заказов</code>, <code>Заказы</code> заполняют <code>Session.Data</code>.</li>
+<li>Каталог собирается в памяти: цикл по товарам, для каждого — сумма остатков по связанным строкам <code>p.GetТоварные_позицииRows()</code> и проверка, заказывали ли товар в прошлом месяце через <code>ds.Строки_заказов</code>.</li>
+<li>Скидка 25 %, если в прошлом месяце заказов не было: <code>price = ordered ? p.Цена : Math.Round(p.Цена * 0.75m, 2)</code>.</li>
+<li>Поиск, фильтр и сортировка — <code>DataView</code> по готовой таблице: <code>view = new DataView(t, filter, sort, CurrentRows)</code>. Это не SQL.</li>
+</ul>
+<pre><code>void LoadCatalog()
+{
+    if (!ready) return;
+    var ds = Session.Data;
+    new ТоварыTableAdapter().Fill(ds.Товары);
+    new КатегорииTableAdapter().Fill(ds.Категории);
+    new Товарные_позицииTableAdapter().Fill(ds.Товарные_позиции);
+    new Строки_заказовTableAdapter().Fill(ds.Строки_заказов);
+    new ЗаказыTableAdapter().Fill(ds.Заказы);
+
+    var thisMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+    var from = thisMonth.AddMonths(-1);
+
+    var t = new DataTable("Каталог");
+    t.Columns.Add("ProductId", typeof(int));
+    // ... ещё 9 колонок ...
+    foreach (var p in ds.Товары)
+    {
+        int qty = 0;
+        foreach (var s in p.GetТоварные_позицииRows()) qty += s.Количество;
+        bool ordered = false;
+        foreach (var oi in ds.Строки_заказов)
+        {
+            var pos = oi.Товарные_позицииRow;
+            if (pos == null || pos.Код_товара != p.Код_товара) continue;
+            var o = oi.ЗаказыRow;
+            if (o != null && o.Дата_заказа &gt;= from && o.Дата_заказа &lt; thisMonth) { ordered = true; break; }
+        }
+        decimal price = ordered ? p.Цена : Math.Round(p.Цена * 0.75m, 2);
+        // ... добавить строку ...
+    }
+
+    var view = new DataView(t, filter, sort, DataViewRowState.CurrentRows);
+    pnlCatalog.Controls.Clear();
+    foreach (DataRowView row in view)
+    {
+        var card = new ProductCard();
+        card.Bind(row.Row);
+        card.Clicked += OpenProduct;
+        pnlCatalog.Controls.Add(card);
+    }
+    btnCart.Text = "Корзина (" + Session.Cart.Count + ")";
+}</code></pre>
+
+<h3><code>ProductCard.cs</code> — Карточка товара в каталоге</h3>
+<ul>
+<li><code>UserControl</code>: панель с картинкой, двумя надписями. Вся карточка кликабельная — один обработчик <code>Card_Click</code> навешан и на панель, и на картинку, и на обе надписи.</li>
+<li>Мало на складе (3 и меньше) — фон карточки красный (<code>Color.FromArgb(255,128,128)</code>), иначе белый.</li>
+<li>Картинка берётся из <code>Resources/Images/</code> по имени файла; нет файла — заглушка <code>Resources/picture.png</code>.</li>
+</ul>
+<pre><code>public void Bind(DataRow r)
+{
+    row = r;
+    int qty = (int)r["Qty"];
+    pnlRoot.BackColor = qty &lt;= 3 ? Color.FromArgb(255, 128, 128) : Color.White;
+    lblInfo.Text = r["Manufacturer"] + " | " + r["ProductName"] + "\n"
+                 + r["CategoryName"] + "\nСостав: " + r["Composition"];
+    lblPrice.Text = ((decimal)r["Price"]).ToString("N0") + " ₽\n" + (qty &gt; 5 ? "много" : "мало");
+    picImage.Image = LoadImage(r["ImageFileName"] as string);
+}
+
+public static Image LoadImage(string fileName)
+{
+    string path = Path.Combine(Application.StartupPath, "Resources", "Images", fileName ?? "");
+    if (!File.Exists(path)) path = Path.Combine(Application.StartupPath, "Resources", "picture.png");
+    return Image.FromFile(path);
+}</code></pre>
+
+<h3><code>ProductForm.cs</code> — Карточка товара и выбор размера</h3>
+<ul>
+<li>Адаптеры <code>Товарные_позиции</code> и <code>Размеры</code> заполняют связанные таблицы; цикл по <code>Session.Data.Товарные_позиции</code> собирает размерный ряд и список доступных размеров.</li>
+<li>Навигационное свойство <code>s.РазмерыRow</code> даёт размер строки склада без JOIN'а.</li>
+<li>Ограничение <code>nudQty.Maximum</code> по остатку выбранного размера — больше остатка заказать нельзя.</li>
+</ul>
+<pre><code>// размерный ряд и свободные размеры — по строкам набора
+decimal min = decimal.MaxValue, max = decimal.MinValue;
+var free = new DataTable("Размеры");
+free.Columns.Add("StockItemId", typeof(int));
+free.Columns.Add("SizeValue", typeof(decimal));
+free.Columns.Add("Quantity", typeof(int));
+foreach (var s in Session.Data.Товарные_позиции)
+{
+    if (s.Код_товара != productId) continue;
+    var z = s.РазмерыRow;
+    if (z == null) continue;
+    if (z.Размер &lt; min) min = z.Размер;
+    if (z.Размер &gt; max) max = z.Размер;
+    if (s.Количество &gt; 0) free.Rows.Add(s.Код_позиции, z.Размер, s.Количество);
+}
+cmbSize.DisplayMember = "SizeValue";
+cmbSize.ValueMember = "StockItemId";
+cmbSize.DataSource = free;</code></pre>
+
+<h3><code>CartForm.cs</code> — Корзина и оформление заказа</h3>
+<ul>
+<li>Таблица <code>gridCart</code> привязана к <code>Session.Cart</code> напрямую (<code>BindingList&lt;CartLine&gt;</code>).</li>
+<li>Список клиентов для менеджера/админа — <code>DataView</code> по таблице <code>Пользователи</code>; ФИО собирает выражение столбца <code>"Фамилия + ' ' + Имя + ' ' + IsNull(Отчество, '')"</code>.</li>
+<li>Оформление заказа — сначала проверяем остатки, потом создаём строку <code>Заказы</code> и <b>сразу сохраняем её в БД</b> (<code>ЗаказыTableAdapter.Update</code>). Только после этого создаём строки <code>Строки_заказов</code>, списываем остатки и делаем <code>Update</code> таблиц <code>Товарные_позиции</code> и <code>Строки_заказов</code>. Если на складе не хватило — заказ не создаётся.</li>
+<li><b>Почему именно так:</b> столбец <code>Заказы.Код_заказа</code> — <code>IDENTITY</code>. В типизированном наборе данных для него задано <code>AutoIncrementSeed = -1, AutoIncrementStep = -1</code>, поэтому новой строке заказа в <b>памяти</b> назначается временный отрицательный ключ (−1, −2…), а не настоящий из базы. <code>InsertCommand</code> адаптера <code>ЗаказыTableAdapter</code> выглядит как <code>INSERT INTO Заказы (...); SELECT Код_заказа, … FROM Заказы WHERE Код_заказа = SCOPE_IDENTITY()</code> — после <code>Update</code> в <code>order.Код_заказа</code> лежит <b>реальный</b> ключ из базы. Если привязать строки заказа к временному значению (−1) <i>до</i> <code>Update</code>, внешний ключ <code>FK_Строки_заказов_Заказы</code> нарушится: в <code>Заказы</code> нет строки с <code>Код_заказа = −1</code>. Поэтому порядок строго: родитель <code>Update</code> → получаем реальный ключ → строки заказа.</li>
+</ul>
+<pre><code>// Новый заказ: Код_заказа — IDENTITY, в памяти ему назначается
+// временный отрицательный placeholder (AutoIncrementSeed = -1).
+var order = ds.Заказы.NewЗаказыRow();
+order.Дата_заказа = DateTime.Now;
+order.Код_пользователя = clientId;
+ds.Заказы.AddЗаказыRow(order);
+
+// ВАЖНО: сначала сохраняем заказ в БД. InsertCommand адаптера
+// возвращает реальный ключ через SELECT … WHERE Код_заказа = SCOPE_IDENTITY(),
+// поэтому после Update в order.Код_заказа лежит НАСТОЯЩИЙ ключ из базы.
+new ЗаказыTableAdapter().Update(ds.Заказы);
+int realOrderId = order.Код_заказа;
+
+// Только теперь создаём строки заказа с реальным Код_заказа.
+// Иначе FK_Строки_заказов_Заказы нарушится: в Заказы нет строки со значением -1.
+foreach (var l in Session.Cart)
+{
+    var pos = ds.Товарные_позиции.FindByКод_позиции(l.StockItemId);
+    pos.Количество -= l.Qty;   // списали со склада
+    var line = ds.Строки_заказов.NewСтроки_заказовRow();
+    line.Код_заказа = realOrderId;   // реальный ключ из БД, не placeholder
+    line.Код_позиции = pos.Код_позиции;
+    line.Количество = l.Qty;
+    line.Цена_за_единицу = l.Price;
+    ds.Строки_заказов.AddСтроки_заказовRow(line);
+}
+
+// Заказ уже сохранён выше; теперь — остатки на складе и строки заказа.
+склад.Update(ds.Товарные_позиции);
+new Строки_заказовTableAdapter().Update(ds.Строки_заказов);</code></pre>
+
+<h3><code>OrdersForm.cs</code> — Заказы менеджера и администратора</h3>
+<ul>
+<li>Список заказов — таблица, собранная в памяти из <code>ds.Заказы</code> с навигационным свойством <code>o.ПользователиRow</code> для ФИО клиента. Сортировка по дате — <code>DefaultView.Sort = "Дата DESC"</code>.</li>
+<li>Состав выбранного заказа — цикл по <code>order.GetСтроки_заказовRows()</code> с навигационными свойствами <code>Товарные_позицииRow</code>, <code>ТоварыRow</code>, <code>РазмерыRow</code>.</li>
+<li>Удаление заказа — сначала вернуть остатки на склад (<code>s.Количество += oi.Количество</code>), удалить строки заказа, потом сам заказ; <code>Update</code> в правильном порядке.</li>
+<li>Смена даты и удаление позиции — только администратор (<code>dtp.Visible = btnDate.Visible = btnDelItem.Visible = Session.IsAdmin</code>).</li>
+</ul>
+<pre><code>var order = ds.Заказы.FindByКод_заказа(OrderId());
+if (order == null) return;
+foreach (var oi in order.GetСтроки_заказовRows())
+{
+    var s = oi.Товарные_позицииRow;
+    if (s != null) s.Количество += oi.Количество;
+    oi.Delete();
+}
+new Строки_заказовTableAdapter().Update(ds.Строки_заказов);
+new Товарные_позицииTableAdapter().Update(ds.Товарные_позиции);
+order.Delete();
+new ЗаказыTableAdapter().Update(ds.Заказы);</code></pre>
+
+<h3><code>StatisticsForm.cs</code> — Статистика заказов (задание 5)</h3>
+<ul>
+<li>Сумма каждого заказа — простым циклом по его строкам через <code>GetСтроки_заказовRows()</code>: <code>Количество × Цена_за_единицу</code>. Так же считается «Итого» в окне «Заказы».</li>
+<li>Показатели считаются по уже выведенной таблице <code>t</code> — без обращения к базе. По обновлённому заданию 5 их пять: <b>количество заказов, общая выручка, средняя, максимальная и минимальная стоимости заказа</b>.</li>
+<li>Максимум и минимум — перебором строк таблицы, начиная с суммы первого заказа: так пустые нули не испортят ответ, когда заказов нет.</li>
+<li>Вид окна — максимально простой по тексту задания: таблица всех заказов, под ней два ряда жирных подписей с показателями, справа внизу «Назад».</li>
+</ul>
+<pre><code>// Таблица для списка заказов. Сумма каждого заказа — по его строкам.
+var t = new DataTable("Заказы");
+t.Columns.Add("Номер", typeof(int));
+t.Columns.Add("Дата", typeof(DateTime));
+t.Columns.Add("Клиент", typeof(string));
+t.Columns.Add("Сумма", typeof(decimal));
+foreach (var o in ds.Заказы)
+{
+    decimal sum = 0;
+    foreach (var oi in o.GetСтроки_заказовRows())
+        sum += oi.Количество * oi.Цена_за_единицу;
+    var u = o.ПользователиRow;
+    t.Rows.Add(o.Код_заказа, o.Дата_заказа,
+        u == null ? "" : u.Фамилия + " " + u.Имя, sum);
+}
+gridOrders.DataSource = t;
+
+// Показатели считаем по уже выведенной таблице — базу второй раз
+// дёргать не нужно. По заданию: количество, выручка и средняя,
+// максимальная и минимальная стоимости заказа.
+decimal revenue = 0, max = 0, min = 0;
+int count = t.Rows.Count;
+if (count > 0)
+{
+    // Максимум и минимум ищем перебором строк; начинаем с суммы
+    // первого заказа, чтобы пустые нули не испортили ответ.
+    max = min = (decimal)t.Rows[0]["Сумма"];
+    foreach (DataRow r in t.Rows)
+    {
+        decimal s = (decimal)r["Сумма"];
+        revenue += s;
+        if (s > max) max = s;
+        if (s < min) min = s;
+    }
+}
+lblCount.Text = "Всего заказов: " + count;
+lblRevenue.Text = "Общая выручка: " + revenue.ToString("N2") + " ₽";
+lblAverage.Text = "Средняя стоимость: " + (count == 0 ? 0m : revenue / count).ToString("N2") + " ₽";
+lblMax.Text = "Максимальная стоимость: " + max.ToString("N2") + " ₽";
+lblMin.Text = "Минимальная стоимость: " + min.ToString("N2") + " ₽";</code></pre>
+
+<div class="block tip">Файлы <code>*.Designer.cs</code> здесь не показаны: это автоматически созданный код внешнего вида окон. Как собрать окна мышкой — в разборе заданий 2–4. Полные исходники — в архиве <code>ChudoObuv.zip</code>.</div>
+</section>
+
+</main></div>
+<a href="#" class="top-link">↑</a><script src="script.js"></script></body></html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание 2. Разработка алгоритма и создание приложения — Разбор ДЭ 2027</title><link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html" class="nav-back">← К выбору задания</a>
+<div class="brand"><h1>Задание 2. Разработка алгоритма и создание приложения</h1><div class="sub">Разбор примерного задания ДЭ 2027 · C# WinForms · 10 баллов · для новичков</div></div>
+<button class="theme-toggle" id="themeToggle" title="Переключить тему"><span class="theme-icon">🌙</span><span class="theme-label">Тёмная</span></button></header>
+<div class="layout"><nav class="side"><h3>Содержание</h3><a href="#tztext">1. Задание</a><a href="#razbor">2. Разбор</a><a href="#attention">2.1. На что обратить внимание</a><a href="#have">2.2. Что у нас имеется уже</a><a href="#todo">2.3. Что мы должны реализовать</a><a href="#steps">2.4. Выполнение задания с шагами</a><a href="#intro">— Что мы делаем и зачем</a><a href="#terms">— Простые слова</a><a href="#tz">— Что требует задание</a><a href="#vs">— Шаг 1. Создание проекта</a><a href="#res">— Шаг 2. Ресурсы</a><a href="#gstyle">— Шаг 3. Стиль формы мышкой</a><a href="#gdb">— Шаг 4. Подключение БД мышкой</a><a href="#files">— Шаг 5. Служебные файлы с кодом</a><a href="#forms">— Шаг 6. Окно каталога и карточка</a><a href="#logic">— Шаг 7. Код каталога</a><a href="#disc">— Шаг 8. Скидка — как считается</a><a href="#run">— Шаг 9. Запуск и проверка</a><a href="#check">3. Чек-лист для проверки</a><a href="#errors">4. Частые ошибки</a></nav><main><section id="tztext"><h2>Текст задания</h2>
+<p>Формулировка из примерного КИМ (полный текст — в файле <a href="../downloads/Задания.docx">⬇ Задания.docx</a>). Прочитайте — дальше идёт решение по шагам.</p>
+<div class="block tz">
+<p><b>Задание 2. Разработка алгоритма и создание приложения</b></p>
+<p>Сформировать алгоритм работы системы оформления заказа обуви (Приложение 1). Разработать алгоритм расчета цены товара с учетом скидки. Алгоритмы реализовать в виде кода программного продукта.</p>
+<p>Наименование приложения должно включать название компании-заказчика. Компоненты системы должны иметь единый согласованный внешний вид, соответствующий руководству по стилю (Приложение 3). Необходимо обеспечить соблюдение требований для всех компонентов системы в следующих областях: цветовая схема, использование шрифтов, размещение логотипа (из ресурсов), установка иконки приложения (если это реализуемо в рамках платформы, из ресурсов). Заголовок окна (страницы) должен соответствовать назначению.</p>
+<p>Оформление кода: идентификаторы должны отражать назначение и соответствовать соглашению об именовании и стилю CamelCase (для C# и Java), snake_case (для Python) и https://its.1c.ru/db/v8std#browse:13:-1:31 (для 1C), или другой выбранной технологии разработки. Допустимо использование не более одной команды в строке.</p>
+<p>Список товаров</p>
+<p>На главной форме необходимо реализовать вывод каталога моделей обуви, информация о которых хранится в базе данных: изображение товара, категория, наименование, производство, состав, цена товара со скидкой, количество пар (суммарно по всем размерам) – «много», если общее количество пар данной модели больше пяти, «мало», если пять или менее. Каталог товаров должен соответствовать предоставленному макету.</p>
+<p>При отсутствии изображения необходимо вывести картинку-заглушку из ресурсов (picture.png). Ресурсы предоставлены в Приложении 2.</p>
+<p>На данном этапе допускается просмотр товаров пользователем без реализации фильтрации, сортировки и поиска.</p>
+<p>В списке товаров необходимо подсвечивать светло-красным цветом товары, доступное для заказа количество которых (суммарно по всем размерам модели) меньше или равно трем.</p>
+<p>Рассчитать цену товара (в рублях) с учетом скидки: 25% на товары, по которым отсутствуют заказы в предыдущем календарном месяце (относительно даты расчета).</p>
+<p>Выполнить отладку модуля для проверки функциональности: приложение должно корректно работать и не должно происходить ошибок при выполнении.</p>
+</div>
+<h3>Необходимые материалы</h3>
+<ul>
+<li><a href="../downloads/kim/Прил_3_ОЗ_КИМ_09.02.07-2-2027.docx">⬇ Прил_3_ОЗ_КИМ_09.02.07-2-2027.docx</a> — руководство по стилю (Приложение 3): цвета, шрифты, макет каталога;</li>
+<li>база данных и ресурсы (картинки, логотип, иконка) — из задания 1, файл <a href="../downloads/kim/Прил_2_ОЗ_КИМ_09.02.07-2-2027.rar">⬇ Прил_2_ОЗ_КИМ_09.02.07-2-2027.rar</a>.</li>
+</ul>
+</section>
+
+
+<section id="razbor"><h2>Разбор</h2><p>Короткая навигация по разбору: на что смотреть в задании, что уже дано, что нужно получить на выходе. Затем — выполнение по шагам.</p></section>
+
+<section id="attention"><h2>2.1. На что обратить внимание</h2>
+<ul>
+<li><b>Название приложения должно включать название компании</b> — «Чудо Обувь» должно быть и в имени решения/сборки, и в заголовках окон.</li>
+<li><b>Руководство по стику (Приложение 3) — обязательное требование</b>: фирменные цвета, шрифт, логотип на главной форме, иконка приложения. Проверяется по всем окнам, а не только по каталогу.</li>
+<li><b>Скидка 25% — не «просто минус четверть»</b>: она применяется только к товарам, по которым <b>нет заказов в предыдущем календарном месяце</b> относительно даты расчёта. Число «в прошлом месяце» берётся из дат заказов в базе.</li>
+<li><b>«Много/мало» считается по сумме остатков всех размеров модели</b>: больше пяти пар — «много», пять и менее — «мало».</li>
+<li><b>Подсветка светло-красным</b> — для моделей, у которых суммарный остаток <b>меньше или равен трём</b>.</li>
+<li><b>Заглушка picture.png</b> — если у модели нет изображения, выводится картинка из ресурсов, а не пустое место.</li>
+<li><b>Код: одна команда в строке</b>, идентификаторы по CamelCase и отражают назначение — это отдельное требование задания.</li>
+<li>На этом этапе <b>фильтрация, сортировка и поиск не нужны</b> — не тратьте время, они появятся в задании 3.</li>
+</ul></section>
+
+<section id="have"><h2>2.2. Что у нас имеется уже</h2>
+<ul>
+<li>База <code>Чудо_Обувь.mdf</code> из задания 1 с 8 таблицами и данными — каталог строится по ней.</li>
+<li><a href="../downloads/kim/Прил_3_ОЗ_КИМ_09.02.07-2-2027.docx">Приложение 3</a> — руководство по стилю: цветовая схема, шрифты, макет каталога.</li>
+<li>Ресурсы из Приложения 2: фото товаров, логотип, иконка, заглушка <code>picture.png</code>.</li>
+<li>Файлы импорта с датами заказов — по ним решается, каким товарам давать скидку.</li>
+</ul></section>
+
+<section id="todo"><h2>2.3. Что мы должны реализовать</h2>
+<ul>
+<li>Алгоритм работы системы и алгоритм расчёта цены со скидкой — в виде кода приложения.</li>
+<li>Проект <code>ChudoObuvOrders</code> (.NET Framework 4.8) с подключённой базой и ресурсами.</li>
+<li>Единый стиль: цвета и шрифты из Приложения 3, логотип на главной форме, иконка приложения, осмысленные заголовки окон.</li>
+<li>Главная форма-каталог: карточка каждой модели с изображением (или заглушкой), категорией, наименованием, производством, составом, ценой со скидкой и пометкой «много/мало».</li>
+<li>Подсветка светло-красным моделей с остатком ≤ 3.</li>
+<li>Расчёт скидки 25% по правилу «нет заказов в предыдущем календарном месяце».</li>
+<li>Отладка: приложение работает стабильно, без аварийных завершений.</li>
+</ul></section>
+
+<section id="steps"><h2>2.4. Выполнение задания с шагами</h2>
+<p>Порядок: проект и ресурсы → стиль по Приложению 3 → подключение базы мышкой → служебные файлы → окно каталога мышкой → код каталога со скидкой и подсветкой → запуск и проверка. Всё, что можно, делаем мышкой в конструкторе — рукописного кода минимум.</p></section>
+<section id="intro"><h2>0. Что мы делаем и зачем</h2><p>В задании 2 вы пишете <b>первое окно программы</b> — каталог обуви. Оно берёт данные из базы (задание 1), считает цену со скидкой и рисует карточки. Вход и заказы — задания 3 и 4.</p><p>Результат (красная карточка — товара ≤ 3 пар; «заглушка» — когда фото нет):</p><div style="display:flex;gap:12px;align-items:center;border:1px solid #999;padding:8px;max-width:520px;background:#fff;color:#000;font-family:Calibri,sans-serif"><img src="../img/p1.png" style="width:80px;height:80px;object-fit:contain"><div style="flex:1;font-size:13px"><b>Малыш-Спорт | Кроссовки «Звёздочка»</b><br>Категория: Детская обувь<br>Состав: экокожа, хлопок<br>Остаток: <b>много</b></div><b>1 643 ₽ <s style="font-weight:400">2 190</s></b></div><div style="height:6px"></div><div style="display:flex;gap:12px;align-items:center;border:1px solid #999;padding:8px;max-width:520px;background:#ff8080;color:#000;font-family:Calibri,sans-serif"><img src="../img/picture.png" style="width:80px;height:80px;object-fit:contain"><div style="flex:1;font-size:13px"><b>Малыш-Спорт | Кроссовки «Звёздочка»</b><br>Категория: Детская обувь<br>Состав: экокожа, хлопок<br>Остаток: <b>мало</b></div><b>3 000 ₽</b></div><div class="block action">Плашки: синяя — что нажать, зелёная — что вписать, жёлтая — осторожно.</div><div class="block warn"><b>Про скриншоты:</b> окна подключения базы (раздел 6) сняты и вставлены прямо в разбор; остальные шаги описаны точными названиями меню и кнопок — так ничего не потеряется при другой раскладке.</div></section><section id="terms"><h2>1. Простые слова</h2><table><tr><th>Слово</th><th>По-человечески</th></tr><tr><td>Solution / Project</td><td>«Папка» всей программы / одна программа внутри</td></tr><tr><td>Форма (Form)</td><td>Окно программы</td></tr><tr><td>Control</td><td>Кнопка, надпись, картинка, поле на форме</td></tr><tr><td>Класс</td><td>Файл с кодом, описывающий «вещь» (товар, подключение)</td></tr><tr><td>Свойство</td><td>Настройка элемента (<code>Text</code>, <code>BackColor</code>)</td></tr><tr><td>Строка подключения</td><td>Адрес БД: на каком сервере и как называется</td></tr></table></section><section id="tz"><h2>2. Что требует задание</h2><ul><li>В названии приложения — «Чудо Обувь».</li><li>Calibri; фон #FFFFFF; доп. фон #D2F6E7; акцент #70B2AF; логотип; иконка; заголовок окна.</li><li>Карточка: картинка, категория, наименование, производство, состав, цена со скидкой, «много/мало».</li><li>Нет фото — <code>picture.png</code>. Остаток ≤ 3 — фон #ff8080.</li><li>Скидка 25%, если заказов в прошлом месяце не было.</li><li>CamelCase, одна команда в строке, без аварийных завершений.</li></ul></section><section id="vs"><h2>3. Создание проекта</h2><div class="step"><span class="num">1</span><h4>Запуск</h4><div class="block action">Пуск → <b>Visual Studio</b> → <b>Create a new project</b>.</div></div><div class="step"><span class="num">2</span><h4>Тип проекта</h4><div class="block action">В поиске введите <code>Windows Forms</code> → <b>Windows Forms App (.NET Framework)</b>, язык C# → <b>Next</b>.</div><div class="block warn">Нужен именно <b>.NET Framework</b>, не просто «.NET».</div></div><div class="step"><span class="num">3</span><h4>Имя</h4><div class="block field">Project name: <code>ChudoObuvOrders</code></div><div class="block action">Framework: <b>.NET Framework 4.8</b> → <b>Create</b>.</div></div><div class="step"><span class="num">4</span><h4>Панели</h4><p>Пустое окно <b>Form1</b> — ваша форма. Справа <b>Solution Explorer</b> (файлы). Нет панелей? <b>View → Solution Explorer</b>, <b>View → Toolbox</b>, свойства — <b>F4</b>.</p></div><div class="step"><span class="num">5</span><h4>Библиотека для App.config</h4><div class="block action">Solution Explorer → правой кнопкой по <b>References</b> → <b>Add Reference…</b> → <b>Assemblies → Framework</b> → галочка <b>System.Configuration</b> → <b>OK</b>.</div></div><div class="block tip">Уже создали проект в задании 1? Тогда этот раздел для вас — просто откройте то же решение (<b>File → Open → Project/Solution</b>): база <code>Чудо_Обувь.mdf</code> уже внутри.</div></section><section id="res"><h2>4. Ресурсы</h2><div class="step"><span class="num">1</span><h4>Папки</h4><div class="block action">Правой по проекту → <b>Add → New Folder</b> → <code>Resources</code>; внутри ещё <code>Images</code>.</div></div><div class="step"><span class="num">2</span><h4>Файлы</h4><div class="block action">Правой по <b>Resources</b> → <b>Add → Existing Item…</b> → <code>Чудо Обувь.ico</code>, <code>Чудо Обувь.png</code>, <code>picture.png</code>. В <b>Images</b> — все картинки товаров.</div></div><figure style="margin:12px 0"><img src="../img/logo.png" style="max-height:150px;border:1px solid var(--border);border-radius:6px"><figcaption style="color:var(--muted);font-size:13px">Логотип: не растягивать, не перекрашивать</figcaption></figure><figure style="margin:12px 0"><img src="../img/picture.png" style="max-height:150px;border:1px solid var(--border);border-radius:6px"><figcaption style="color:var(--muted);font-size:13px">Заглушка picture.png</figcaption></figure><div class="step"><span class="num">3</span><h4>Copy if newer</h4><div class="block action">Выделите <b>все</b> файлы (Shift+клик) → F4 → <b>Copy to Output Directory</b> = <b>Copy if newer</b>.</div><div class="block warn">Без этого программа упадёт: «файл не найден».</div></div><div class="step"><span class="num">4</span><h4>Иконка программы</h4><div class="block action">Правой по проекту → <b>Properties</b> → <b>Application</b> → <b>Icon</b> → <code>Чудо Обувь.ico</code>.</div></div></section><section id="gstyle"><h2>5. Стиль формы мышкой (без кода)</h2><p>Всё, что нужно по стилю, настраивается в окне <b>Properties</b> (F4). Жёлтым в макете отмечены строки, которые вы меняете.</p><div style="border:1px solid #888;max-width:420px;margin:10px 0;background:#f0f0f0;color:#000;font:13px Segoe UI,Calibri,sans-serif"><div style="background:#2d6cdf;color:#fff;padding:4px 8px"><b>Properties — MainForm</b></div><div style="padding:8px"><div style="display:flex;border-bottom:1px solid #ddd;background:#ffe9a8;"><div style="width:42%;padding:2px 6px;color:#444">BackColor</div><div style="flex:1;padding:2px 6px">255, 255, 255 ▾</div></div><div style="display:flex;border-bottom:1px solid #ddd;background:#ffe9a8;"><div style="width:42%;padding:2px 6px;color:#444">Font</div><div style="flex:1;padding:2px 6px">Calibri, 10pt …</div></div><div style="display:flex;border-bottom:1px solid #ddd;background:#ffe9a8;"><div style="width:42%;padding:2px 6px;color:#444">Icon</div><div style="flex:1;padding:2px 6px">(Icon) …</div></div><div style="display:flex;border-bottom:1px solid #ddd;"><div style="width:42%;padding:2px 6px;color:#444">StartPosition</div><div style="flex:1;padding:2px 6px">CenterScreen</div></div><div style="display:flex;border-bottom:1px solid #ddd;background:#ffe9a8;"><div style="width:42%;padding:2px 6px;color:#444">Text</div><div style="flex:1;padding:2px 6px">Чудо Обувь — Каталог обуви</div></div></div></div><div class="step"><span class="num">1</span><h4>Цвет фона</h4><div class="block action">Кликните по пустому месту формы → F4 → строка <b>BackColor</b> → кликните по значению → стрелка ▾ → вкладка <b>Custom</b>/<b>Web</b>. Проще всего <b>вписать значение</b> в поле: <code>255, 255, 255</code> → Enter.</div><div class="block tip">Для #D2F6E7 вписывайте <code>210, 246, 231</code>, для #70B2AF — <code>112, 178, 175</code>, для #FF8080 — <code>255, 128, 128</code>. Это те же цвета, только в десятичной записи.</div></div><div class="step"><span class="num">2</span><h4>Шрифт</h4><div class="block action">Строка <b>Font</b> → кнопка <b>…</b> справа → в окне выберите шрифт <b>Calibri</b>, размер <b>10</b> → <b>OK</b>.</div><div class="block ok">Шрифт формы автоматически наследуют все элементы на ней, поэтому достаточно задать его <b>один раз на форме</b>.</div></div><div class="step"><span class="num">3</span><h4>Заголовок окна</h4><div class="block action">Строка <b>Text</b> → впишите <code>Чудо Обувь — Каталог обуви</code>.</div></div><div class="step"><span class="num">4</span><h4>Иконка окна</h4><div class="block action">Строка <b>Icon</b> → кнопка <b>…</b> → выберите <code>Чудо Обувь.ico</code> → <b>Открыть</b>.</div></div><div class="step"><span class="num">5</span><h4>Логотип</h4><div class="block action">Toolbox → <b>PictureBox</b> на форму. В Properties: <b>Image</b> → <b>…</b> → <b>Local resource</b> → <b>Import…</b> → файл <code>Чудо Обувь.png</code> → <b>OK</b>. Затем <b>SizeMode</b> = <b>Zoom</b>.</div><div class="block ok">Так картинка «вшивается» в программу — для неё <b>не нужен</b> Copy if newer. Для фото товаров, которые выбираются по имени из БД, он по-прежнему нужен.</div></div><div class="step"><span class="num">6</span><h4>Размещение</h4><div class="block action">Для панели каталога: <b>Dock</b> → кликните по стрелке → нажмите центральный квадрат (Fill). Для кнопок в углу: <b>Anchor</b> → оставьте верхнюю и правую «ножки».</div></div><div class="step"><span class="num">7</span><h4>Повторить на других формах</h4><div class="block tip">Задали стиль на главной форме — на каждой следующей форме выставьте те же <b>BackColor, Font, Icon</b>. Быстрый способ: на новой форме просто повторите шаги 1–4 (это 4 строки).</div></div><div class="block warn">Цвет фона «мало на складе» (#FF8080) мышкой задать нельзя: он зависит от данных. Для него остаётся одна строка в коде карточки.</div></section><section id="gdb"><h2>6. Подключение БД мышкой (мастер)</h2><p>Visual Studio умеет сама создать строку подключения и записать её в <code>App.config</code>. Руками ничего вписывать не надо. База уже готова после задания 1 (<code>Чудо_Обувь.mdf</code> с таблицами и данными) — итоговое подключение делаем к этой готовой базе.</p>
+<div class="step"><span class="num">1</span><h4>Источники данных → добавить источник</h4><div class="block action">В Visual Studio: меню <b>View → Other Windows → Data Sources</b> (Shift+Alt+D) → в панели «Источники данных» нажимаем <b>«Добавить новый источник данных…»</b>.</div></div>
+<div class="step"><span class="num">2</span><h4>Тип источника данных</h4><div class="block action">В «Мастере настройки источника данных» выбираем <b>База данных</b> → <b>Далее</b>.</div>
+<figure class="shot"><img src="../img/ds1.png" alt="Мастер настройки источника данных: выбран пункт «База данных»"><figcaption>Мастер настройки источника данных: тип источника — «База данных»</figcaption></figure></div>
+<div class="step"><span class="num">3</span><h4>Модель базы данных</h4><div class="block action">Модель базы данных оставляем <b>Набор данных</b> (Dataset) → <b>Далее</b>.</div>
+<figure class="shot"><img src="../img/ds2.png" alt="Мастер настройки источника данных: модель «Набор данных»"><figcaption>Модель базы данных — «Набор данных»</figcaption></figure></div>
+<div class="step"><span class="num">4</span><h4>Подключение и строка подключения</h4><div class="block action">После этого отобразится подключение — студия запомнила его, когда вы добавляли <code>Чудо_Обувь.mdf</code> в проект (задание 1). Нажимаем на флажок <b>«Показать строку подключения»</b> и проверяем, что она имеет следующий вид: <code>Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\Чудо_Обувь.mdf;Integrated Security=True</code></div>
+<figure class="shot"><img src="../img/ds3.png" alt="Мастер: подключение с показанной строкой подключения"><figcaption>Флажок «Показать строку подключения»: <code>(LocalDB)\MSSQLLocalDB</code> + <code>|DataDirectory|\Чудо_Обувь.mdf</code>. Если всё так — <b>Далее</b></figcaption></figure>
+<div class="block warn">Если список подключений пуст — нажмите <b>«Создать подключение…»</b>: источник данных — «Файл базы данных Microsoft SQL Server», кнопкой <b>Обзор…</b> выберите <code>Чудо_Обувь.mdf</code> в папке проекта → <b>Проверка подключения</b> → <b>ОК</b>. Не выбирайте «Microsoft SQL Server» с именем сервера — это путь к серверной базе; работаем с файлом, который лежит прямо в проекте.</div></div>
+<div class="step"><span class="num">5</span><h4>Сохраняем подключение как ConnectionString</h4><div class="block action">На вопрос «Сохранить строку подключения?» отвечаем <b>«Да, сохранить подключение как:»</b> и вписываем имя <code>ConnectionString</code> → <b>Далее</b>.</div>
+<figure class="shot"><img src="../img/ds4.png" alt="Мастер: сохранить подключение как ConnectionString"><figcaption>Сохраняем подключение как <code>ConnectionString</code></figcaption></figure>
+<p>В <code>App.config</code> студия запишет её под полным именем <code>ChudoObuvOrders.Properties.Settings.ConnectionString</code> — именно его читает программа из архива, менять ничего не нужно.</p></div>
+<div class="step"><span class="num">6</span><h4>Выбираем все объекты базы данных</h4><div class="block action">Отмечаем <b>все объекты базы данных</b> (флажок «Таблицы» — внутри все таблицы) → <b>Готово</b>. Имя набора данных оставляем <code>Чудо_ОбувьDataSet</code>. В обозревателе решения появится файл набора данных <code>.xsd</code> — это нормально.</div>
+<figure class="shot"><img src="../img/ds5.png" alt="Мастер: выбраны все объекты базы данных, имя набора Чудо_ОбувьDataSet"><figcaption>Все объекты выбраны, имя набора — <code>Чудо_ОбувьDataSet</code></figcaption></figure></div>
+<div class="step"><span class="num">7</span><h4>Соединяем таблицы в наборе данных</h4><div class="block action">В панели <b>Источники данных</b> нажимаем ПКМ по нашему источнику данных и нажимаем <b>«Изменить набор данных в конструкторе»</b>.</div>
+<figure class="shot"><img src="../img/ds6.png" alt="Источники данных: «Изменить набор данных в конструкторе»"><figcaption>ПКМ по набору данных → «Изменить набор данных в конструкторе»</figcaption></figure>
+<p>Мы должны <b>соединить между собой таблицы</b> — задать в наборе данных те же связи, что в базе из задания 1. Для этого <b>перетащите первичный ключ родительской таблицы на дочернюю</b> (или потяните элемент <b>Relation</b> из Toolbox) — откроется окно <b>«Отношение»</b>. Здесь выбираем <b>родительскую и дочернюю таблицу</b>, проверяем <b>столбцы ключей</b> (у родителя — первичный ключ, у дочерней — внешний), оставляем переключатель <b>«Только отношение»</b> и, если всё как надо, жмём кнопку <b>ОК</b>.</p>
+<figure class="shot"><img src="../img/ds7.png" alt="Окно «Отношение»: родительская таблица Товарные_позиции, дочерняя Строки_заказов, ключ Код_позиции"><figcaption>Окно «Отношение»: родительская <code>Товарные_позиции</code>, дочерняя <code>Строки_заказов</code>, ключ <code>Код_позиции</code>, переключатель «Только отношение»</figcaption></figure>
+<p>Повторите для всех семи связей: <code>Роли → Пользователи</code>, <code>Категории → Товары</code>, <code>Товары → Товарные_позиции</code>, <code>Размеры → Товарные_позиции</code>, <code>Пользователи → Заказы</code>, <code>Заказы → Строки_заказов</code>, <code>Товарные_позиции → Строки_заказов</code>. Правила «Каскад» здесь задавать не нужно — они уже в базе.</p>
+<p>Итоговая схема выглядит вот так:</p>
+<figure class="shot"><img src="../img/ds8.png" alt="Итоговая схема набора данных: 8 таблиц и 7 связей"><figcaption>Итоговая схема набора данных <code>Чудо_ОбувьDataSet</code>: 8 таблиц и 7 связей</figcaption></figure></div>
+<div class="step"><span class="num">8</span><h4>Проверка</h4><div class="block action">Откройте <code>App.config</code> — внутри должен появиться блок <code>connectionStrings</code> со строкой вида <code>Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\Чудо_Обувь.mdf;…</code>. Если нет — вернитесь к шагу 1.</div><p>Ошибка «Cannot open database» / «Cannot attach the file» — база из задания 1 ещё не создана или файл <code>Чудо_Обувь.mdf</code> переименован.</p></div>
+<div class="block tip">Быстрая проверка таблицы без кода: перетащите из окна «Источники данных» таблицу на форму — появится готовая таблица с данными. Запустите F5: если данные видны, подключение работает. Потом этот элемент можно удалить.</div></section><section id="files"><h2>7. Служебные файлы с кодом</h2><p>Эти файлы без внешнего вида — только логика. Каждый создаётся одинаково:</p><div class="block action">Правой по проекту → <b>Add → Class…</b> → имя (<code>Session.cs</code>) → <b>Add</b> → <b>Ctrl+A</b> в открывшемся файле → вставьте код. <code>Program.cs</code> уже есть — замените в нём всё.</div><div class="block tip">В актуальной упрощённой редакции программы все обращения к базе — через типизированный набор данных <code>Чудо_ОбувьDataSet.xsd</code> и адаптеры таблиц; класс <code>Db.cs</code> не используется. Полная инструкция по созданию проекта с нуля — на странице <a href="../code.html#start">«Код и формы программы → Как создать всё в Visual Studio»</a>. Ниже для понимания показан учебный вариант с прямым SQL — он помогает разобраться, как работают запросы.</div><h3><code>Db.cs</code> — работа с базой данных (учебный пример)</h3><pre><code>using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+
+// Всё общение с базой данных — в этом классе.
+public static class Db
+{
+    // Строку подключения создаёт мастер Visual Studio (раздел 6а) в App.config.
+    static string cs = ConfigurationManager
+        .ConnectionStrings[&quot;ChudoObuvOrders.Properties.Settings.ConnectionString&quot;].ConnectionString;
+
+    // Команда с параметрами: пары &quot;имя&quot;, значение, &quot;имя&quot;, значение...
+    public static SqlCommand Cmd(SqlConnection c, string sql, object[] p, SqlTransaction t = null)
+    {
+        var m = new SqlCommand(sql, c, t);
+        for (int i = 0; i &lt; p.Length; i += 2)
+            m.Parameters.AddWithValue((string)p[i], p[i + 1]);
+        return m;
+    }
+
+    // SELECT: вернуть таблицу.
+    public static DataTable Table(string sql, params object[] p)
+    {
+        using (var c = new SqlConnection(cs))
+        {
+            var t = new DataTable();
+            new SqlDataAdapter(Cmd(c, sql, p)).Fill(t);
+            return t;
+        }
+    }
+
+    // INSERT / UPDATE / DELETE.
+    public static void Run(string sql, params object[] p)
+    {
+        using (var c = new SqlConnection(cs))
+        {
+            c.Open();
+            Cmd(c, sql, p).ExecuteNonQuery();
+        }
+    }
+
+    // Открытое подключение — для транзакций.
+    public static SqlConnection Open()
+    {
+        var c = new SqlConnection(cs);
+        c.Open();
+        return c;
+    }
+}
+</code></pre><h3><code>Session.cs</code> — кто вошёл и корзина</h3><pre><code>using System.ComponentModel;
+
+// Одна строка корзины.
+public class CartLine
+{
+    public int StockItemId { get; set; }
+    public string Name { get; set; }
+    public decimal Size { get; set; }
+    public int Qty { get; set; }
+    public decimal Price { get; set; }
+}
+
+// Кто сейчас вошёл и что лежит в корзине.
+public static class Session
+{
+    public static int UserId;
+    public static string FullName = &quot;&quot;;
+    public static string Role = &quot;&quot;;
+    public static bool LoggedOut;
+    public static BindingList&lt;CartLine&gt; Cart = new BindingList&lt;CartLine&gt;();
+
+    public static bool IsAuth { get { return UserId &gt; 0; } }
+    public static bool IsAdmin { get { return Role.StartsWith(&quot;Админ&quot;); } }
+    public static bool IsStaff { get { return IsAdmin || Role.StartsWith(&quot;Менед&quot;); } }
+
+    public static void Clear()
+    {
+        UserId = 0; FullName = &quot;&quot;; Role = &quot;&quot;;
+        Cart.Clear();
+    }
+}
+</code></pre><h3><code>Program.cs</code> — запуск: вход → каталог</h3><pre><code>using System;
+using System.Windows.Forms;
+
+static class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        Application.EnableVisualStyles();
+        while (true)
+        {
+            // 1) окно входа; закрыли крестиком — выходим
+            using (var login = new LoginForm())
+                if (login.ShowDialog() != DialogResult.OK) break;
+            // 2) главное окно; если нажали «Выйти» — снова вход
+            Session.LoggedOut = false;
+            using (var main = new MainForm())
+                main.ShowDialog();
+            if (!Session.LoggedOut) break;
+        }
+    }
+}
+</code></pre><div class="block warn">Файл <code>Form1.cs</code>, созданный студией, удалите: Solution Explorer → правой по нему → <b>Delete</b>.</div></section><section id="forms"><h2>8. Окно каталога и карточка — мышкой</h2><p>Сначала создайте карточку (<code>ProductCard</code>), потом окно (<code>MainForm</code>) — тогда карточка появится в Toolbox.</p><h3>Карточка товара (User Control) <code>ProductCard</code></h3><div class="block action">Правой по проекту → <b>Add → User Control (Windows Forms)</b> → имя <code>ProductCard</code> → <b>Add</b>. Щёлкните по пустому месту контрола → <b>F4</b>:</div><table><tr><th>Свойство формы</th><th>Значение</th></tr><tr><td>ClientSize</td><td>880, 90</td></tr><tr><td>Font</td><td>Calibri, 10pt (кнопка …)</td></tr></table><p>Теперь из <b>Toolbox</b> перетаскивайте элементы и в <b>Properties (F4)</b> меняйте перечисленные строки. Положение и размер можно просто задать мышью — цифры ориентировочные.</p><table><tr><th>№</th><th>Элемент Toolbox</th><th>(Name)</th><th>Что поменять в Properties</th></tr><tr><td>1</td><td>Panel</td><td><code>pnlRoot</code></td><td><b>Dock</b> = Fill · <b>BorderStyle</b> = FixedSingle · <b>Cursor</b> = Hand · <b>BackColor</b> = 255, 255, 255</td></tr><tr><td>2</td><td>PictureBox</td><td><code>picImage</code></td><td><i>(перетащить внутрь pnlRoot)</i> <b>Location</b> = 5, 5 · <b>Size</b> = 80, 78 · <b>SizeMode</b> = Zoom</td></tr><tr><td>3</td><td>Label</td><td><code>lblInfo</code></td><td><i>(перетащить внутрь pnlRoot)</i> <b>Location</b> = 95, 8 · <b>Size</b> = 660, 75</td></tr><tr><td>4</td><td>Label</td><td><code>lblPrice</code></td><td><i>(перетащить внутрь pnlRoot)</i> <b>Location</b> = 760, 8 · <b>Size</b> = 110, 75</td></tr></table><p><b>События</b> (в Properties нажмите ⚡, найдите событие и <b>дважды щёлкните</b> справа от него — студия создаст метод и откроет код; для кнопок достаточно двойного щелчка по самой кнопке):</p><table><tr><th>Элемент</th><th>Событие</th><th>Метод</th></tr><tr><td><code>pnlRoot</code></td><td>Click</td><td><code>Card_Click</code></td></tr><tr><td><code>picImage</code></td><td>Click</td><td><code>Card_Click</code></td></tr><tr><td><code>lblInfo</code></td><td>Click</td><td><code>Card_Click</code></td></tr><tr><td><code>lblPrice</code></td><td>Click</td><td><code>Card_Click</code></td></tr></table><div class="block tip">У четырёх элементов один метод <code>Card_Click</code>: создайте его у первого, а у остальных в списке справа от события <b>Click</b> выберите уже готовый <code>Card_Click</code>.</div><h3>Главное окно — каталог <code>MainForm</code></h3><div class="block action">Правой по проекту → <b>Add → Form (Windows Forms)</b> → имя <code>MainForm</code> → <b>Add</b>. Щёлкните по пустому месту окна → <b>F4</b> и задайте свойства формы:</div><table><tr><th>Свойство формы</th><th>Значение</th></tr><tr><td>Text</td><td>Чудо Обувь — Каталог</td></tr><tr><td>ClientSize</td><td>944, 611</td></tr><tr><td>Font</td><td>Calibri, 10pt (кнопка …)</td></tr><tr><td>BackColor</td><td>255, 255, 255</td></tr><tr><td>StartPosition</td><td>CenterScreen</td></tr></table><p>Теперь из <b>Toolbox</b> перетаскивайте элементы и в <b>Properties (F4)</b> меняйте перечисленные строки. Положение и размер можно просто задать мышью — цифры ориентировочные.</p><table><tr><th>№</th><th>Элемент Toolbox</th><th>(Name)</th><th>Что поменять в Properties</th></tr><tr><td>1</td><td>TextBox</td><td><code>txtSearch</code></td><td><b>Location</b> = 10, 10 · <b>Size</b> = 160, 23</td></tr><tr><td>2</td><td>ComboBox</td><td><code>cmbSort</code></td><td><b>Location</b> = 180, 10 · <b>Size</b> = 130, 23 · <b>DropDownStyle</b> = DropDownList · <b>Items</b> = кнопка … → строки: Без сортировки; Цена ↑; Цена ↓</td></tr><tr><td>3</td><td>ComboBox</td><td><code>cmbCat</code></td><td><b>Location</b> = 320, 10 · <b>Size</b> = 150, 23 · <b>DropDownStyle</b> = DropDownList</td></tr><tr><td>4</td><td>Button</td><td><code>btnCart</code></td><td><b>Text</b> = Корзина (0) · <b>Location</b> = 480, 8 · <b>Size</b> = 90, 28</td></tr><tr><td>5</td><td>Button</td><td><code>btnOrders</code></td><td><b>Text</b> = Заказы · <b>Location</b> = 575, 8 · <b>Size</b> = 80, 28</td></tr><tr><td>6</td><td>Button</td><td><code>btnExit</code></td><td><b>Text</b> = Выйти · <b>Location</b> = 660, 8 · <b>Size</b> = 70, 28</td></tr><tr><td>7</td><td>Label</td><td><code>lblUser</code></td><td><b>Text</b> = Гость · <b>AutoSize</b> = True · <b>Location</b> = 740, 13</td></tr><tr><td>8</td><td>FlowLayoutPanel</td><td><code>pnlCatalog</code></td><td><b>Location</b> = 0, 45 · <b>Size</b> = 944, 566 · <b>AutoScroll</b> = True · <b>BackColor</b> = 210, 246, 231 · <b>Anchor</b> = Top, Bottom, Left, Right</td></tr></table><p><b>События</b> (в Properties нажмите ⚡, найдите событие и <b>дважды щёлкните</b> справа от него — студия создаст метод и откроет код; для кнопок достаточно двойного щелчка по самой кнопке):</p><table><tr><th>Элемент</th><th>Событие</th><th>Метод</th></tr><tr><td><code>txtSearch</code></td><td>TextChanged</td><td><code>txtSearch_TextChanged</code></td></tr><tr><td><code>cmbSort</code></td><td>SelectedIndexChanged</td><td><code>cmbSort_SelectedIndexChanged</code></td></tr><tr><td><code>cmbCat</code></td><td>SelectedIndexChanged</td><td><code>cmbCat_SelectedIndexChanged</code></td></tr><tr><td><code>btnCart</code></td><td>Click</td><td><code>btnCart_Click</code></td></tr><tr><td><code>btnOrders</code></td><td>Click</td><td><code>btnOrders_Click</code></td></tr><tr><td><code>btnExit</code></td><td>Click</td><td><code>btnExit_Click</code></td></tr></table><div class="block warn">Карточки <code>ProductCard</code> появятся на панели только после того, как вы создадите контрол (раздел «Карточка») и соберёте проект: <b>Build → Build Solution</b>.</div></section><section id="logic"><h2>9. Код каталога</h2><p>Откройте файл (правой по форме → <b>View Code</b> или <b>F7</b>), <b>Ctrl+A</b>, вставьте. Внешний вид в этих файлах не задаётся — он настроен мышкой.</p><h3><code>ProductCard.cs</code></h3><pre><code>using System;
+using System.Data;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
+
+// Карточка товара в каталоге (User Control). Вид — в Designer, здесь — заполнение данными.
+public partial class ProductCard : UserControl
+{
+    public event Action&lt;DataRow&gt; Clicked;
+    DataRow row;
+
+    public ProductCard() { InitializeComponent(); }
+
+    public void Bind(DataRow r)
+    {
+        row = r;
+        int qty = (int)r[&quot;Qty&quot;];
+        // Мало на складе (3 и меньше) — красный фон.
+        pnlRoot.BackColor = qty &lt;= 3 ? Color.FromArgb(255, 128, 128) : Color.White;
+        lblInfo.Text = r[&quot;Manufacturer&quot;] + &quot; | &quot; + r[&quot;ProductName&quot;] + &quot;\n&quot; + r[&quot;CategoryName&quot;] + &quot;\nСостав: &quot; + r[&quot;Composition&quot;];
+        lblPrice.Text = ((decimal)r[&quot;Price&quot;]).ToString(&quot;N0&quot;) + &quot; ₽\n&quot; + (qty &gt; 5 ? &quot;много&quot; : &quot;мало&quot;);
+        picImage.Image = LoadImage(r[&quot;ImageFileName&quot;] as string);
+    }
+
+    // Нет картинки (пусто или файла нет) — берём заглушку picture.png.
+    public static Image LoadImage(string fileName)
+    {
+        string path = Path.Combine(Application.StartupPath, &quot;Resources&quot;, &quot;Images&quot;, fileName ?? &quot;&quot;);
+        if (!File.Exists(path)) path = Path.Combine(Application.StartupPath, &quot;Resources&quot;, &quot;picture.png&quot;);
+        return Image.FromFile(path);
+    }
+
+    // Один обработчик Click на панель, картинку и обе надписи.
+    private void Card_Click(object sender, EventArgs e)
+    {
+        if (Clicked != null) Clicked(row);
+    }
+}
+</code></pre><h3><code>MainForm.cs</code></h3><pre><code>using System;
+using System.Data;
+using System.Windows.Forms;
+
+// Каталог: поиск, фильтр, сортировка, карточки. Вид окна — в MainForm.Designer.cs.
+public partial class MainForm : Form
+{
+    bool ready = false;   // пока окно строится, каталог не перечитываем
+    bool pick;            // true — каталог открыт из «Заказов» для добавления заказа
+
+    public MainForm(bool pick = false)
+    {
+        InitializeComponent();
+        this.pick = pick;
+        cmbCat.DisplayMember = &quot;CategoryName&quot;;
+        cmbCat.ValueMember = &quot;CategoryId&quot;;
+        cmbCat.DataSource = Db.Table(&quot;SELECT 0 AS CategoryId, N&#x27;Все категории&#x27; AS CategoryName UNION ALL SELECT Код_категории, Название_категории FROM Категории&quot;);
+        cmbSort.SelectedIndex = 0;
+        // Права: гость не ищет и не фильтрует; «Заказы» — менеджер/админ.
+        txtSearch.Visible = cmbSort.Visible = cmbCat.Visible = btnCart.Visible = Session.IsAuth;
+        btnOrders.Visible = Session.IsStaff;
+        lblUser.Text = Session.IsAuth ? Session.FullName : &quot;Гость&quot;;
+        if (pick) { btnOrders.Visible = false; btnExit.Text = &quot;Назад&quot;; }
+        ready = true;
+        LoadCatalog();
+    }
+
+    // Поиск, сортировка, фильтр — любое изменение перерисовывает каталог.
+    private void txtSearch_TextChanged(object sender, EventArgs e) { LoadCatalog(); }
+    private void cmbSort_SelectedIndexChanged(object sender, EventArgs e) { LoadCatalog(); }
+    private void cmbCat_SelectedIndexChanged(object sender, EventArgs e) { LoadCatalog(); }
+
+    private void btnCart_Click(object sender, EventArgs e) { new CartForm().ShowDialog(); LoadCatalog(); }
+    private void btnOrders_Click(object sender, EventArgs e) { new OrdersForm().ShowDialog(); LoadCatalog(); }
+    private void btnExit_Click(object sender, EventArgs e)
+    {
+        if (!pick)   // «Выйти» — на экран входа; «Назад» просто закрывает окно
+        {
+            Session.Clear();
+            Session.LoggedOut = true;
+        }
+        Close();
+    }
+
+    void LoadCatalog()
+    {
+        if (!ready) return;
+        // Прошлый месяц: с 1-го числа прошлого месяца до 1-го числа этого (не включая).
+        var thisMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+        string order = cmbSort.SelectedIndex == 1 ? &quot;ORDER BY Price ASC&quot;
+                     : cmbSort.SelectedIndex == 2 ? &quot;ORDER BY Price DESC&quot; : &quot;ORDER BY p.Код_товара&quot;;
+        // Цена: заказывали в прошлом месяце — базовая, иначе минус 25%.
+        var t = Db.Table(@&quot;SELECT p.Код_товара AS ProductId, p.Наименование AS ProductName, p.Производство AS Manufacturer, p.Состав AS Composition,
+              p.Описание AS Description, p.Изображение AS ImageFileName, c.Название_категории AS CategoryName,
+              ISNULL((SELECT SUM(Количество) FROM Товарные_позиции WHERE Код_товара = p.Код_товара), 0) AS Qty,
+              CASE WHEN EXISTS (SELECT 1 FROM Строки_заказов oi
+                                JOIN Заказы o ON o.Код_заказа = oi.Код_заказа
+                                JOIN Товарные_позиции si ON si.Код_позиции = oi.Код_позиции
+                                WHERE si.Код_товара = p.Код_товара AND o.Дата_заказа &gt;= @a AND o.Дата_заказа &lt; @b)
+                   THEN p.Цена ELSE ROUND(p.Цена * 0.75, 2) END AS Price
+              FROM Товары p JOIN Категории c ON c.Код_категории = p.Код_категории
+              WHERE (p.Наименование LIKE @s OR p.Описание LIKE @s)
+                AND (@cat = 0 OR p.Код_категории = @cat) &quot; + order,
+            &quot;@a&quot;, thisMonth.AddMonths(-1), &quot;@b&quot;, thisMonth,
+            &quot;@s&quot;, &quot;%&quot; + txtSearch.Text + &quot;%&quot;, &quot;@cat&quot;, Session.IsAuth ? (int)cmbCat.SelectedValue : 0);
+
+        pnlCatalog.Controls.Clear();
+        foreach (DataRow r in t.Rows)
+        {
+            var card = new ProductCard();
+            card.Bind(r);
+            card.Clicked += OpenProduct;
+            pnlCatalog.Controls.Add(card);
+        }
+        btnCart.Text = &quot;Корзина (&quot; + Session.Cart.Count + &quot;)&quot;;
+    }
+
+    void OpenProduct(DataRow r)
+    {
+        new ProductForm(r).ShowDialog();
+        LoadCatalog();
+    }
+}
+</code></pre><div class="block warn">Красные подчёркивания после вставки: проверьте, что <b>(Name)</b> элементов совпадают с таблицей, и выполните <b>Build → Build Solution</b>.</div></section><section id="disc"><h2>10. Скидка — как она считается</h2><p>Скидка считается в запросе из <code>LoadCatalog</code> (<code>MainForm.cs</code>): <b>заказывали в прошлом месяце — цена базовая, иначе минус 25%</b>.</p><pre><code>        var thisMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+        string order = cmbSort.SelectedIndex == 1 ? &quot;ORDER BY Price ASC&quot;
+                     : cmbSort.SelectedIndex == 2 ? &quot;ORDER BY Price DESC&quot; : &quot;ORDER BY p.Код_товара&quot;;
+        // Цена: заказывали в прошлом месяце — базовая, иначе минус 25%.
+        var t = Db.Table(@&quot;SELECT p.Код_товара AS ProductId, p.Наименование AS ProductName, p.Производство AS Manufacturer, p.Состав AS Composition,
+              p.Описание AS Description, p.Изображение AS ImageFileName, c.Название_категории AS CategoryName,
+              ISNULL((SELECT SUM(Количество) FROM Товарные_позиции WHERE Код_товара = p.Код_товара), 0) AS Qty,
+              CASE WHEN EXISTS (SELECT 1 FROM Строки_заказов oi
+                                JOIN Заказы o ON o.Код_заказа = oi.Код_заказа
+                                JOIN Товарные_позиции si ON si.Код_позиции = oi.Код_позиции
+                                WHERE si.Код_товара = p.Код_товара AND o.Дата_заказа &gt;= @a AND o.Дата_заказа &lt; @b)
+                   THEN p.Цена ELSE ROUND(p.Цена * 0.75, 2) END AS Price
+              FROM Товары p JOIN Категории c ON c.Код_категории = p.Код_категории
+              WHERE (p.Наименование LIKE @s OR p.Описание LIKE @s)
+                AND (@cat = 0 OR p.Код_категории = @cat) &quot; + order,
+            &quot;@a&quot;, thisMonth.AddMonths(-1), &quot;@b&quot;, thisMonth,
+            &quot;@s&quot;, &quot;%&quot; + txtSearch.Text + &quot;%&quot;, &quot;@cat&quot;, Session.IsAuth ? (int)cmbCat.SelectedValue : 0);
+</code></pre><ol><li><code>thisMonth</code> — первое число текущего месяца; <code>AddMonths(-1)</code> — первое число прошлого.</li><li>Прошлый месяц: <code>&gt;=</code> начало прошлого и <code>&lt;</code> начало текущего.</li><li><code>CASE WHEN EXISTS (…)</code> — «был ли товар в заказах за этот период».</li></ol><div class="block tip">Импортные заказы — апрель 2026, а «прошлый месяц» сейчас — сентябрь, поэтому скидка 25% у всех товаров. Это не баг. Чтобы увидеть обе ситуации, добавьте в базу заказ с датой прошлого месяца: Серверный обозреватель → правой кнопкой по таблице <code>Заказы</code> → <b>Показать данные таблицы</b> → добавьте строку.</div></section><section id="run"><h2>11. Запуск и проверка</h2><div class="block action">Клавиша <b>F5</b> (зелёная кнопка ▶).</div><table><tr><th>Проверка</th><th>Ожидание</th></tr><tr><td>Заголовок, иконка</td><td>«Чудо Обувь — …»</td></tr><tr><td>Логотип</td><td>Не растянут</td></tr><tr><td>Нет фото</td><td>picture.png</td></tr><tr><td>Остаток ≤ 3</td><td>Красная карточка</td></tr><tr><td>Остаток 4–5 / &gt; 5</td><td>«мало» / «много»</td></tr></table><div class="block warn"><b>Ошибки:</b> «Cannot open database» / «Cannot attach the file» — база ещё не создана (задание 1) или файл Чудо_Обувь.mdf не копируется в bin\Debug (проверьте у .mdf свойство «Копировать в выходной каталог» = «Копировать более позднюю версию»); «Could not find file» — нет Copy if newer у картинок; пустое окно — не вызван LoadCatalog или БД пустая (импорт из задания 1).</div></section><section id="check"><h2>Чек-лист для проверки: что сделали</h2><ul><li>☐ Ресурсы + Copy if newer</li><li>☐ Иконка, заголовок «Чудо Обувь»</li><li>☐ Calibri, #FFFFFF / #D2F6E7 / #70B2AF</li><li>☐ Скидка 25% по прошлому месяцу</li><li>☐ «много» &gt; 5, подсветка ≤ 3, заглушка</li><li>☐ Запуск без вылетов</li></ul></section>
+<section id="errors"><h2>Частые ошибки</h2>
+<ul>
+<li><b>Имя проекта не <code>ChudoObuvOrders</code></b> — мастер сохраняет строку подключения под именем проекта, и <code>Settings.Default.ConnectionString</code> перестаёт совпадать. Пересоздайте проект с правильным именем.</li>
+<li><b>Ресурсы добавлены не в тот проект</b> или картинки скопированы в папку вручную, без подключения через Properties → Resources. Заглушка и логотип не находятся — картинка «пустая».</li>
+<li><b>Скидка применена ко всем товарам</b> или проверяется «есть ли заказ вообще», а не «есть ли заказ в предыдущем календарном месяце». Сверяйте даты заказов в базе с сегодняшним месяцем.</li>
+<li><b>«Много/мало» и подсветка считаются по одному размеру</b>, а не по сумме остатков всех размеров модели. Складывайте количество по всем товарным позициям модели.</li>
+<li><b>Подсветка только текстом</b> (шрифт красный) вместо фона строки — задание требует именно светло-красный цвет карточки/строки.</li>
+<li><b>Стиль «на глаз»</b>: цвета и шрифт не из Приложения 3, логотипа нет, иконка приложения стандартная. На защите сравнивают с руководством по стилю.</li>
+<li><b>Несколько команд в одной строке кода</b> — прямое нарушение требования оформления.</li>
+<li>Заголовок окна остался «Form1» — задание требует осмысленный заголовок каждого окна.</li>
+</ul></section>
+</main></div>
+<a href="#" class="top-link" title="Наверх">↑</a><script src="../script.js"></script></body></html>
